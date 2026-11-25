@@ -1,87 +1,89 @@
-# Notion CRM Setup — Aster Contact Form
+# Notion CRM Setup — Aster Project Inquiries
 
-The Aster contact form ([src/components/contact/contact-form.tsx](../src/components/contact/contact-form.tsx)) submits to `POST /api/contact` ([src/app/api/contact/route.ts](../src/app/api/contact/route.ts)), which validates the payload and writes each submission as a new row (page) in a Notion database via [src/lib/notion.ts](../src/lib/notion.ts).
+The project inquiry form ([src/components/contact/contact-form.tsx](../src/components/contact/contact-form.tsx)) posts to `POST /api/contact` ([src/app/api/contact/route.ts](../src/app/api/contact/route.ts)). That route writes the inquiry to Postgres and then, **optionally**, mirrors it into Notion via [src/lib/notion.ts](../src/lib/notion.ts).
 
-This guide covers creating the database, creating the integration, obtaining credentials, and connecting everything to the site.
+Two things to be clear about before you start:
 
-## 1. Create the Notion database
+- **Postgres is the source of truth.** The `Inquiry` table ([prisma/schema.prisma](../prisma/schema.prisma)) holds every submission, and the admin panel at `/admin/inquiries` reads from it. Notion is a convenience copy for the sales pipeline.
+- **The mirror is best-effort.** If Notion is unconfigured, unreachable, or rejects the write, the submission still succeeds and the row is still saved. Failures are logged, never surfaced to the visitor.
 
-1. In Notion, create a new page (e.g. "Aster Leads") and add a **Table — Full page** database to it.
-2. Rename the default `Name` property (keep it — it's the page title) and add the following properties, matching these names and types exactly (the integration writes to these exact property names):
+## The target database
 
-   | Property name      | Type      | Notes                                      |
-   | ------------------ | --------- | ------------------------------------------- |
-   | `Name`              | Title     | Default title property — just rename it.    |
-   | `Email`              | Email     |                                              |
-   | `Company`            | Text      |                                              |
-   | `Product Interest`   | Select    | Add one option per product (see below).     |
-   | `Message`            | Text      |                                              |
-   | `Created At`         | Date      |                                              |
-   | `Status`             | Select    | Add a `New Lead` option (see below).        |
+The mirror writes into the CRM the studio already operates, not a separate table:
 
-3. For **Product Interest**, add a select option for each Aster solution plus a catch-all: `Aster Foundation`, `Aster Automation`, `Aster Intelligence`, `Not sure yet`. These match `productInterestOptions` in [src/config/contact.ts](../src/config/contact.ts) — if you rename or add solutions there later, add matching options here.
-4. For **Status**, add at least a `New Lead` option. This is the default value the API sets on every new submission; add whatever other statuses your sales process needs (e.g. `Contacted`, `Qualified`, `Closed`) — the integration never writes those, they're for your team to update manually as leads progress.
-5. Copy the database URL from the browser or the "Copy link" option in the `•••` menu — you'll extract the database ID from it in step 3.
+- **Database:** `📋 CRM de Leads`, inside the `ASTER HQ` page
+- **ID:** `4715ccd1f56a4c9ca2abd3c25ea62983`
+- **Why this one:** `SOP - Vendas` already instructs the team to register leads there, the database already has a `Pipeline` board grouped by `Status`, and `Origem` already had a `Site` option. Website leads were always meant to land here.
 
-## 2. Create the Notion integration
+That ID is already set as `NOTION_DATABASE_ID` in `.env`. It is an identifier, not a secret.
 
-1. Go to [notion.so/my-integrations](https://www.notion.so/my-integrations) while logged into the Notion workspace that owns the database above.
-2. Click **New integration**.
-3. Set:
-   - **Name**: `Aster Contact Form` (or similar)
-   - **Associated workspace**: the workspace containing your leads database
-   - **Type**: Internal
-4. Under **Capabilities**, make sure **Insert content** is enabled (read access is optional — the integration only needs to create pages). Save.
+## How fields are mapped
 
-## 3. Obtain API credentials
+The CRM's properties are in Portuguese and predate the form, so the code maps onto them rather than renaming anything:
 
-You need two values:
+| Notion property | Type         | Written from                                      |
+| --------------- | ------------ | ------------------------------------------------- |
+| `Nome`          | Title        | `name`                                             |
+| `Email`         | Email        | `email`                                            |
+| `Empresa`       | Text         | `company` (stored as `businessName`)               |
+| `Telefone`      | Phone        | `phone`                                            |
+| `Origem`        | Select       | always `Site` — an option that already existed     |
+| `Status`        | Select       | always `Novo` — the pipeline's first column        |
+| `Nicho`         | Select       | mapped from the project category (see below)       |
+| `Observações`   | Text         | category, solution, country, budget, timeline, reference URL, then the message |
 
-- **`NOTION_API_KEY`** — on the integration's page (from step 2), go to the **Secrets** tab and copy the **Internal Integration Secret**. It starts with `secret_` (or `ntn_` on newer integrations).
-- **`NOTION_DATABASE_ID`** — from the database URL you copied in step 1, e.g.:
+Properties the mirror deliberately leaves alone: `Instagram`, `Próxima Ação`, `Valor Potencial`, `Último Contato`. Those are for the team to fill in as a lead progresses. In particular `Valor Potencial` is a number and the form's budget is a range like `$5,000 – $15,000`, so writing it would mean inventing a figure.
 
-  ```
-  https://www.notion.so/myworkspace/1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d?v=...
-                                     └──────────── this 32-char string ────────────┘
-  ```
+### Category → `Nicho`
 
-  That 32-character string (with or without dashes) is the database ID.
+The mapping is deliberately conservative — it only maps clean matches and leaves `Nicho` empty otherwise, rather than creating new options and polluting a field the team filters on:
 
-Then, **share the database with the integration** — this step is easy to miss and causes `object_not_found` errors even with correct credentials:
+| Project category            | `Nicho`             |
+| --------------------------- | ------------------- |
+| Web & Digital Experience    | `Desenvolvimento Web` |
+| Automation & AI             | `Automação IA`      |
+| Business Software           | `SaaS`              |
+| Custom Software Development | `SaaS`              |
+| Other / unset               | *(left empty)*      |
 
-1. Open the database in Notion.
-2. Click **•••** (top right) → **Connections** → **Connect to** → select `Aster Contact Form`.
+The exact category is always written verbatim into `Observações`, so nothing is lost when the mapping is coarse. If you add categories in `/admin/categories`, either extend `NICHO_BY_CATEGORY` in [src/lib/notion.ts](../src/lib/notion.ts) or accept an empty `Nicho`.
 
-## 4. Connect the database to the Aster website
+## What is still needed: the API key
 
-### Local development
+Everything above is wired. The only missing value is the integration secret, which can only be created from your Notion account:
 
-1. Copy the example env file and fill in the values from step 3:
+1. Go to [notion.so/my-integrations](https://www.notion.so/my-integrations), logged into the **Asteropsco** workspace.
+2. **New integration** → Name it e.g. `Aster Website Form`, type **Internal**, associated workspace `Asteropsco`.
+3. Under **Capabilities**, enable **Insert content**. Read and update access are not needed — the mirror only creates pages.
+4. Open the **Secrets** tab and copy the **Internal Integration Secret** (starts with `ntn_` on current integrations, `secret_` on older ones).
+5. **Connect the database to the integration.** This step is the usual cause of `object_not_found` errors even with a valid key: open `📋 CRM de Leads` in Notion → `•••` (top right) → **Connections** → **Connect to** → select your integration.
+6. Put the secret in `.env`:
 
-   ```bash
-   cp .env.example .env.local
+   ```
+   NOTION_API_KEY=ntn_your_real_secret_here
    ```
 
-   ```env
-   NOTION_API_KEY=secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   NOTION_DATABASE_ID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-   ```
+   There is a commented-out `NOTION_API_KEY=` line in `.env` ready for it.
 
-   `.env.local` is already covered by `.gitignore` — never commit real credentials.
+7. Restart the dev server (or redeploy) so the new environment variable is picked up.
 
-2. Run `npm run dev` and submit the form at `/contact`. A new row should appear in the Notion database within a few seconds.
+### Placeholder values are treated as unset
 
-### Production (Vercel or similar)
+Do not leave the example value in place. [src/lib/env.ts](../src/lib/env.ts) treats a placeholder-shaped value (`secret_xxxx…`, `xxxx…`, `your-…`) as **not configured** and logs a warning. This exists because the example values were once copied in verbatim, which made `isNotionConfigured()` return true and produced a `401 unauthorized` on every single submission — silently, because the mirror is best-effort.
 
-1. In your hosting provider's dashboard, add the same two environment variables (`NOTION_API_KEY`, `NOTION_DATABASE_ID`) as **server-side** secrets (do not prefix them with `NEXT_PUBLIC_` — they must never reach the browser).
-2. Redeploy so the new environment variables take effect.
-3. Submit a test lead through the live `/contact` page and confirm it lands in Notion.
+## Verifying it works
 
-## How it behaves
+With the key in place:
 
-- On submit, the API validates the payload (name, email, product interest, message) with Zod. Invalid input returns a `400` and the form shows field-level errors.
-- On success, a new page is created in the Notion database with `Status` defaulted to `New Lead` and `Created At` set to the submission time. The visitor sees:
+1. Submit the form at `/contact` (or `POST /api/contact` directly).
+2. Check `📋 CRM de Leads` — a new row should appear with `Origem: Site` and `Status: Novo`.
+3. Check the server log. Any failure appears as `Failed to mirror inquiry to Notion:` followed by the Notion error. Common causes:
+   - `unauthorized` → wrong or placeholder key
+   - `object_not_found` → the database was not connected to the integration (step 5)
+   - `validation_error` → a property name or select option no longer matches the table above
 
-  > Thank you. Your request has been received. We will contact you within one business day.
+The inquiry will be in `/admin/inquiries` either way.
 
-- If the Notion API call fails for any reason (bad credentials, database not shared with the integration, Notion outage, network error), the server logs the error and returns a `502` with a generic message; the form displays a friendly error instead of crashing or losing the visitor's input.
+## Production
+
+Set `NOTION_API_KEY` and `NOTION_DATABASE_ID` in the hosting platform's environment variables. Do not commit them — `.env` is gitignored, and only `.env.example` (placeholders) is tracked.
