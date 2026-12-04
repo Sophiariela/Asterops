@@ -23,7 +23,9 @@ export function buildFooterColumns(contactEmail: string): FooterColumn[] {
     {
       title: "Solutions",
       links: [
-        { label: "Web & Digital Experience", href: "/solutions/web-digital-experience" },
+        // Rótulo curto de propósito: o nome inteiro não cabe numa coluna do
+        // colofão em nenhuma largura, e link não pode quebrar em duas linhas.
+        { label: "Web & Digital", href: "/solutions/web-digital-experience" },
         { label: "Business Software", href: "/solutions/business-software" },
         { label: "Automation & AI", href: "/solutions/automation-ai" },
         { label: "Custom Development", href: "/solutions/custom-software-development" },

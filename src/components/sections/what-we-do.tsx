@@ -1,15 +1,19 @@
-import { SectionHeading } from "@/components/shared/section-heading";
-import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { CategoryCard } from "@/components/solutions/category-card";
 import { homeContent } from "@/config/content";
 import { getCategories } from "@/lib/catalog";
 
 /**
- * "What we do" — as quatro frentes comerciais.
+ * "What we do" — índice, não grade.
  *
- * Vem do banco, então o painel continua controlando o que aparece e em que
- * ordem. Cada célula leva para a página da categoria, que é onde o catálogo
- * abre de verdade; aqui ficam só número, nome e uma frase.
+ * A versão anterior era quatro cartões num 2×2, que é a forma que o briefing
+ * chamou de "kit de componentes". Aqui as quatro frentes são linhas de um
+ * índice que atravessa a largura inteira: composição horizontal, que também
+ * serve para variar o ritmo depois de uma dobra inteira de tipografia
+ * vertical.
+ *
+ * Sem olho de seção. O rótulo "What we do" em versalete mono acima de todo
+ * título era o mesmo gesto repetido cinco vezes na página — era ele que
+ * deixava a hierarquia previsível. Aqui o próprio título diz o que é.
  */
 export async function WhatWeDo() {
   const { whatWeDo } = homeContent;
@@ -18,18 +22,16 @@ export async function WhatWeDo() {
   if (categories.length === 0) return null;
 
   return (
-    <section id="what-we-do" className="scroll-mt-24 border-b border-border/60 px-6 py-24 sm:py-28 lg:py-32">
-      <div className="mx-auto max-w-container">
-        <SectionHeading eyebrow={whatWeDo.eyebrow} title={whatWeDo.title} />
+    <section id="what-we-do" className="gutter scroll-mt-24 py-24 sm:py-28 lg:py-36">
+      <h2 className="display max-w-[13ch] text-display-s">{whatWeDo.title}</h2>
 
-        <RevealGroup className="mt-14 grid gap-px bg-border/60 sm:mt-16 sm:grid-cols-2">
-          {categories.map((category) => (
-            <RevealItem key={category.id} className="bg-background">
-              <CategoryCard category={category} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </div>
+      <ol className="mt-12 border-t border-foreground sm:mt-16">
+        {categories.map((category) => (
+          <li key={category.id}>
+            <CategoryCard category={category} />
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

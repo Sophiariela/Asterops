@@ -20,9 +20,8 @@ export const metadata: Metadata = {
   ...homeMetadata,
   /**
    * Absoluto de propósito. O título da home já traz o nome do estúdio, e o
-   * template do layout (`%s — Aster`) vinha duplicando: o `<title>` saía
-   * "Aster — Digital Products & Software Studio — Aster". Canonical, OG e
-   * Twitter seguem vindo de `buildMetadata`, sem alteração.
+   * template do layout (`%s — Aster`) duplicava. Canonical, OG e Twitter
+   * seguem vindo de `buildMetadata`.
    */
   title: { absolute: "Aster — Digital Products & Software Studio" },
 };
@@ -34,19 +33,23 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 /**
- * Home: cinco blocos.
+ * Home — macro Marquee Hero.
  *
- * hero → o que fazemos → trabalho selecionado → como trabalhamos →
- * fechamento.
+ * A dobra é a manchete; abaixo dela a página muda de natureza a cada seção,
+ * que é o ponto do macro e a resposta ao "tudo vira grade de cartões":
  *
- * Eram oito. Saíram "Featured solutions" (o catálogo já é o assunto de
- * /solutions), "Why Aster" (seis blocos de texto que a página /about cobre)
- * e o FAQ completo. A profundidade de cada assunto vive em /solutions, na
- * página de cada solução, em /projects e em /about — aqui nada se repete.
+ *   hero          dobra tipográfica, marca cortada pela borda
+ *   what we do    índice horizontal, quatro linhas, fio entre elas
+ *   selected work três composições diferentes, imagem grande
+ *   how we work   faixa invertida, numerais em display
+ *   cta           declaração em largura total, sem caixa
  *
- * O fechamento recebe só o CTA primário: o hero já oferece "Explore our
- * work", e repetir o mesmo par de botões no fim era a terceira vez que a
- * página pedia a mesma coisa.
+ * Nenhuma seção repete a grade, o enquadramento nem o respiro da anterior, e
+ * nenhuma tem olho de seção — o título de cada uma basta.
+ *
+ * O fechamento recebe só o CTA primário: o hero já tem um, o cabeçalho tem
+ * outro fixo, e um terceiro par de botões seria a quarta vez que a página
+ * pede a mesma coisa.
  */
 export default async function HomePage() {
   const settings = await getSiteSettings();
@@ -55,6 +58,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero settings={settings} />
+      <hr className="rule-thick" />
       <WhatWeDo />
       <SelectedWork />
       <Process />

@@ -1,32 +1,66 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { classificationLabel } from "@/components/portfolio/portfolio-card";
+import { cn } from "@/lib/utils";
 import type { PortfolioProjectSummary } from "@/types";
+
+/** Três composições, uma por projeto. A variação é a direção de arte. */
+type WorkLayout = "left" | "right" | "wide";
 
 interface WorkFeatureProps {
   project: PortfolioProjectSummary;
-  /** Alterna o lado da imagem no desktop. Par = imagem à esquerda. */
   index: number;
-  /** Só o primeiro: a capa de cima é o LCP da seção. */
+  layout: WorkLayout;
   priority?: boolean;
 }
 
+/** Imagem e legenda por composição — o que muda é o vão e a proporção. */
+const layoutStyles: Record<
+  WorkLayout,
+  { figure: string; caption: string; ratio: string; sizes: string }
+> = {
+  left: {
+    figure: "lg:col-span-7 lg:col-start-1",
+    caption: "lg:col-span-4 lg:col-start-9 lg:self-end lg:pb-2",
+    ratio: "aspect-[16/11]",
+    sizes: "(min-width: 1024px) 58vw, 100vw",
+  },
+  right: {
+    figure: "lg:col-span-6 lg:col-start-7",
+    caption: "lg:col-span-4 lg:col-start-1 lg:self-start lg:pt-2",
+    ratio: "aspect-[4/3]",
+    sizes: "(min-width: 1024px) 50vw, 100vw",
+  },
+  wide: {
+    figure: "lg:col-span-12",
+    caption: "lg:col-span-10 lg:col-start-3",
+    // A fonte é 16:10. Cortar para 21:9 jogava fora 45% da captura —
+    // numa peça de portfólio isso apaga justamente o que se quer mostrar.
+    ratio: "aspect-[16/10]",
+    sizes: "100vw",
+  },
+};
+
 /**
- * Projeto em formato grande, para a home.
+ * Projeto, em formato de case.
  *
- * Separado do `PortfolioCard` de propósito: /projects precisa de uma grade
- * de três colunas que compara projetos, e a home precisa do oposto — duas
- * peças largas em que a imagem é o argumento. Mudar um não mexe no outro.
+ * Três composições diferentes — larga à esquerda, menor à direita, e uma
+ * faixa de largura total — em vez de três vezes o mesmo bloco espelhado.
+ * Repetir a mesma diagonal é o que faz uma seção de portfólio parecer um
+ * carrossel de cartões.
  *
- * A classificação só aparece quando NÃO é projeto de cliente. A regra de
- * honestidade do portfólio continua valendo (protótipo e produto interno
- * nunca se passam por trabalho entregue a cliente), mas sem gastar um rótulo
- * para dizer "client project" nas duas peças em que isso é o caso.
+ * No hover um véu de cor-de-papel sai de cima da imagem e o fio sob o nome é
+ * desenhado da esquerda para a direita. Nada de `scale` na foto: ampliar a
+ * imagem no hover é o gesto mais automático que existe e não diz nada sobre
+ * o projeto.
+ *
+ * A classificação só aparece quando NÃO é projeto de cliente — a regra de
+ * honestidade do portfólio continua, sem gastar um rótulo para repetir
+ * "client project" três vezes.
  */
-export function WorkFeature({ project, index, priority = false }: WorkFeatureProps) {
-  const imageFirst = index % 2 === 0;
+export function WorkFeature({ project, index, layout, priority = false }: WorkFeatureProps) {
+  const style = layoutStyles[layout];
   const isLocal = project.coverImage?.startsWith("/");
   const meta =
     project.classification === "CLIENT_PROJECT"
@@ -36,64 +70,64 @@ export function WorkFeature({ project, index, priority = false }: WorkFeaturePro
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group grid gap-8 focus-visible:outline-none sm:gap-10 lg:grid-cols-2 lg:items-center lg:gap-16"
+      className="group grid gap-y-6 focus-visible:outline-none lg:grid-cols-12 lg:gap-x-8 lg:gap-y-8"
     >
-      <div
-        className={[
-          "relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-secondary",
-          "transition-colors group-hover:border-accent/40 group-focus-visible:border-accent/60",
-          "group-focus-visible:ring-2 group-focus-visible:ring-accent/40",
-          imageFirst ? "lg:order-1" : "lg:order-2",
-        ].join(" ")}
-      >
-        {project.coverImage ? (
-          isLocal ? (
-            <Image
-              src={project.coverImage}
-              alt={`The ${project.name} site built by Aster.`}
-              fill
-              priority={priority}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-            />
+      <figure className={cn("relative m-0 min-w-0", style.figure)}>
+        <div
+          className={cn(
+            "relative w-full overflow-hidden bg-secondary ring-1 ring-border transition-[box-shadow] duration-500 group-focus-visible:ring-2 group-focus-visible:ring-ring",
+            style.ratio,
+          )}
+        >
+          {project.coverImage ? (
+            isLocal ? (
+              <Image
+                src={project.coverImage}
+                alt={`The ${project.name} site, built by Aster.`}
+                fill
+                priority={priority}
+                sizes={style.sizes}
+                className="object-cover object-top"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element -- capa externa cadastrada no painel; host fora da allowlist do next/image
+              <img
+                src={project.coverImage}
+                alt={`The ${project.name} site, built by Aster.`}
+                className="h-full w-full object-cover object-top"
+              />
+            )
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- capa externa cadastrada no painel; host não está na allowlist do next/image
-            <img
-              src={project.coverImage}
-              alt={`The ${project.name} site built by Aster.`}
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-          )
-        ) : (
-          <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-            {project.name}
-          </div>
-        )}
-      </div>
+            <div className="flex h-full items-center justify-center font-mono text-sm text-muted-foreground">
+              {project.name}
+            </div>
+          )}
 
-      <div
-        className={[
-          "flex flex-col items-start gap-4 sm:gap-5",
-          imageFirst ? "lg:order-2" : "lg:order-1",
-        ].join(" ")}
-      >
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-          {meta}
-        </span>
+          {/* Véu de papel — sai no hover. Dá o gesto sem mexer na imagem. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-background/20 opacity-100 transition-opacity duration-500 ease-out-quint group-hover:opacity-0 motion-reduce:transition-none"
+          />
+        </div>
+      </figure>
 
-        <h3 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-          {project.name}
-        </h3>
+      <div className={cn("flex min-w-0 flex-col gap-4", style.caption)}>
+        <div className="micro flex flex-wrap items-baseline gap-x-3 text-muted-foreground">
+          <span className="text-accent-ink">{String(index + 1).padStart(2, "0")}</span>
+          <span>{meta}</span>
+        </div>
 
-        <p className="measure text-base leading-relaxed text-muted-foreground">
+        <h3 className="display min-w-0 text-4xl sm:text-5xl">{project.name}</h3>
+
+        <p className="measure text-sm leading-relaxed text-muted-foreground sm:text-base">
           {project.shortDescription}
         </p>
 
-        <span className="inline-flex items-center gap-1.5 pt-2 text-sm text-foreground transition-colors group-hover:text-accent-ink">
-          View project
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+        <span className="mt-1 inline-flex w-fit flex-col gap-1.5">
+          <span className="micro text-foreground">View project</span>
+          <span
             aria-hidden
+            className="h-px w-full origin-left scale-x-0 bg-foreground transition-transform duration-500 ease-out-quint group-hover:scale-x-100 motion-reduce:transition-none"
           />
         </span>
       </div>

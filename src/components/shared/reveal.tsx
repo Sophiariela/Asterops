@@ -3,23 +3,26 @@
 import * as React from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 
+/** Uma entrada só, curta e sem deslocamento grande. */
+const EASE = [0.22, 1, 0.36, 1] as const;
+const DURATION = 0.55;
+const SHIFT = 10;
+
 const containerVariants: Variants = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08 },
-  },
+  visible: { transition: { staggerChildren: 0.07 } },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  hidden: { opacity: 0, y: SHIFT },
+  visible: { opacity: 1, y: 0, transition: { duration: DURATION, ease: EASE } },
 };
 
 /**
  * Variantes neutras para `prefers-reduced-motion: reduce`.
  *
- * O conteúdo precisa continuar aparecendo: zerar a animação não pode virar
- * `opacity: 0` permanente. Então o estado oculto já é o visível.
+ * O estado oculto já é o visível: zerar a animação não pode virar
+ * `opacity: 0` permanente.
  */
 const staticContainerVariants: Variants = { hidden: {}, visible: {} };
 const staticItemVariants: Variants = { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } };
@@ -64,26 +67,37 @@ export function RevealItem({ children, className, as = "div" }: RevealItemProps)
   );
 }
 
-export function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
+/**
+ * Entrada única.
+ *
+ * O elemento continua sendo `motion.div` mesmo com movimento reduzido:
+ * trocar por um `<div>` simples parece mais limpo e é um bug — o framer
+ * aplica opacity/transform direto no nó, fora do React, e na troca o React
+ * reaproveita o mesmo elemento sem limpar esse style, deixando o bloco
+ * preso em `opacity: 0`.
+ *
+ * `delay` existe para orquestrar duas partes de uma mesma dobra. Não é para
+ * espalhar fade-up por toda a página — na home só o hero usa este
+ * componente, de propósito.
+ */
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const reduced = useReducedMotion();
 
-  /**
-   * O elemento continua sendo `motion.div` mesmo com movimento reduzido.
-   *
-   * Trocar por um `<div>` simples parece mais limpo e é um bug: o framer
-   * aplica `opacity`/`transform` direto no nó, fora do React. Na troca o
-   * React reaproveita o mesmo `<div>` e não remove esse style inline, então
-   * o bloco ficava preso em `opacity: 0` — hero invisível para quem pede
-   * menos movimento. Mantendo o mesmo tipo de elemento, o próprio framer
-   * reescreve o style para o estado visível.
-   */
   return (
     <motion.div
       className={className}
-      initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: SHIFT }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={reduced ? { duration: 0 } : { duration: 0.5, ease: "easeOut" }}
+      transition={reduced ? { duration: 0 } : { duration: DURATION, ease: EASE, delay }}
     >
       {children}
     </motion.div>

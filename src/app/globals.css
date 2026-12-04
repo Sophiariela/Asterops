@@ -2,74 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hallmark · genre: editorial · macrostructure: Marquee Hero
+ * theme: custom "Bone & Siena" · enrichment: Tier-B hand-built SVG (Aster mark)
+ * nav: N9 edge-aligned · footer: Ft4 dense colophon
+ * vibe: "warm bone paper, graphite ink, architectural restraint"
+ * paper  oklch(96.5% 0.012 85)   accent oklch(47% 0.130 42) siena
+ * display Instrument Serif · body Archivo · mono IBM Plex Mono
+ * axes: light paper / high-contrast-serif / warm accent
+ * pre-emit critique: P5 H5 E4 S5 R5 V4
+ */
+
 /**
- * Paleta Aster — tinta, pedra quente e bronze.
+ * Paleta Aster — papel osso, tinta grafite, siena queimada.
  *
- * Saiu o índigo/violeta de SaaS genérico: o acento agora é um bronze
- * quente, que conversa com o nicho de beleza sem virar "site de salão"
- * e sobrevive nos dois temas.
+ * O token guarda só os componentes OKLCH (L C H), sem a função. O
+ * tailwind.config embrulha em `oklch(var(--x) / <alpha-value>)`, que é o que
+ * mantém `border-border/60` funcionando. Era o mesmo arranjo de antes, com
+ * hsl() no lugar — trocar a função sem trocar o formato é o que deixa todos
+ * os componentes existentes intactos.
  *
- * Dois tokens de acento, de propósito:
- *   --accent      superfície (fundo de botão, barra, marcador)
- *   --accent-ink  TEXTO sobre fundo claro/escuro — o bronze de superfície
- *                 sobre branco dá 3.1:1 e reprovaria AA em texto.
+ * Disciplina de acento: o siena é raro. Botão primário é tinta, não acento.
+ * O siena aparece em numeral, fio de hover, foco e pouco mais — abaixo de 5%
+ * de qualquer tela. Acento que cobre tudo deixa de ser acento.
  */
 @layer base {
   :root,
-  .dark {
-    --background: 240 6% 4%;
-    --foreground: 40 12% 94%;
-    --card: 240 5% 7%;
-    --card-foreground: 40 12% 94%;
-    --secondary: 240 5% 9%;
-    --secondary-foreground: 40 12% 94%;
-    --muted: 240 5% 9%;
-    --muted-foreground: 240 5% 65%;
-    --border: 240 5% 15%;
-    /* Borda de campo é controle de interface: 3:1 contra o fundo (WCAG
-       1.4.11). A --border fina de cartão/divisória é decorativa e fica
-       mais discreta de propósito. */
-    --input: 240 5% 39%;
-    --accent: 33 56% 51%;
-    --accent-foreground: 36 30% 7%;
-    --accent-ink: 33 62% 60%;
-    --primary: 33 56% 51%;
-    --primary-foreground: 36 30% 7%;
-    --ring: 33 56% 51%;
-    --radius: 0.5rem;
+  .light {
+    --background: 96.5% 0.012 85;
+    --paper-2: 93.8% 0.014 83;
+    --foreground: 19% 0.012 250;
+    --card: 94.6% 0.013 84;
+    --card-foreground: 19% 0.012 250;
+    --secondary: 93.2% 0.014 83;
+    --secondary-foreground: 19% 0.012 250;
+    --muted: 93.2% 0.014 83;
+    --muted-foreground: 45% 0.012 250;
+    --border: 87% 0.010 85;
+    /* Borda de campo é controle: 3:1 contra o papel (WCAG 1.4.11). O --border
+       fino de divisória é decorativo e fica mais discreto de propósito. */
+    --input: 60% 0.012 85;
+    --accent: 47% 0.130 42;
+    --accent-foreground: 97% 0.010 85;
+    --accent-ink: 44% 0.135 42;
+    --primary: 19% 0.012 250;
+    --primary-foreground: 96.5% 0.012 85;
+    --ring: 47% 0.130 42;
+    --radius: 0.125rem;
   }
 
-  .light {
-    --background: 0 0% 100%;
-    --foreground: 240 6% 8%;
-    --card: 40 14% 98%;
-    --card-foreground: 240 6% 8%;
-    --secondary: 40 12% 95%;
-    --secondary-foreground: 240 6% 8%;
-    --muted: 40 12% 95%;
-    --muted-foreground: 240 4% 42%;
-    --border: 40 10% 88%;
-    --input: 40 10% 56%;
-    --accent: 33 56% 40%;
-    --accent-foreground: 0 0% 100%;
-    --accent-ink: 32 64% 31%;
-    --primary: 33 56% 40%;
-    --primary-foreground: 0 0% 100%;
-    --ring: 32 64% 31%;
+  .dark {
+    --background: 17% 0.010 250;
+    --paper-2: 21% 0.012 250;
+    --foreground: 95% 0.010 85;
+    --card: 21% 0.012 250;
+    --card-foreground: 95% 0.010 85;
+    --secondary: 23.5% 0.012 250;
+    --secondary-foreground: 95% 0.010 85;
+    --muted: 23.5% 0.012 250;
+    --muted-foreground: 69% 0.010 85;
+    --border: 32% 0.010 250;
+    --input: 55% 0.010 250;
+    --accent: 62% 0.135 45;
+    --accent-foreground: 15% 0.010 250;
+    --accent-ink: 72% 0.130 48;
+    --primary: 95% 0.010 85;
+    --primary-foreground: 17% 0.010 250;
+    --ring: 62% 0.135 45;
   }
 
   * {
     @apply border-border;
   }
 
-  html {
-    color-scheme: dark;
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+  /* `clip`, nunca `hidden`: `hidden` em html/body mata o scroll ancorado e o
+     position:sticky do cabeçalho. */
+  html,
+  body {
+    overflow-x: clip;
   }
 
-  html.light {
+  html {
     color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -80,10 +99,13 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* Ritmo de leitura: título equilibrado, parágrafo sem palavra órfã. */
+  /* Numeral alinhado em coluna — índice, etapa e legenda usam muito. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
   h1,
   h2,
   h3 {
@@ -93,24 +115,65 @@
   p {
     text-wrap: pretty;
   }
+
+  /* Display nunca é itálico. A ênfase vem de peso, acento ou fio. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-style: normal;
+  }
+}
+
+@layer components {
+  /**
+   * Display — Instrument Serif.
+   *
+   * `overflow-wrap: anywhere` + `min-width: 0` porque a 375px uma palavra
+   * longa em 56px estoura a viewport, e `overflow-x: clip` esconderia o
+   * estouro em vez de resolvê-lo.
+   */
+  .display {
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -0.02em;
+    line-height: 0.96;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  /* Microtipografia: numeral, rótulo de campo, legenda de projeto. */
+  .micro {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Fio grosso: só entre o hero e o resto. É a divisória do macro. */
+  .rule-thick {
+    border: 0;
+    border-top: 1px solid oklch(var(--foreground));
+    margin: 0;
+  }
 }
 
 @layer utilities {
-  /* Grade de fundo discreta — substitui os borrões de gradiente roxo. */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 72px 72px;
-  }
-
-  /* Rótulo de seção: versalete em mono, o único "enfeite" tipográfico. */
-  .eyebrow {
-    @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent-ink;
-  }
-
   /* Medida de leitura — além disso o olho erra a linha de volta. */
   .measure {
-    max-width: 62ch;
+    max-width: 58ch;
+  }
+
+  .measure-tight {
+    max-width: 42ch;
+  }
+
+  /* Margem da página. Full-bleed de verdade: o conteúdo encosta na borda
+     viva nas pontas, que é o que dá a assimetria suíça. */
+  .gutter {
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 }

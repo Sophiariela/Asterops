@@ -1,0 +1,66 @@
+/* Hallmark · Aster — "Bone & Siena"
+ * Portable token export. src/app/globals.css holds the same values in the
+ * component form (`L C H`) that Tailwind's <alpha-value> bridge needs; this
+ * file is the complete, framework-free version for reuse elsewhere.
+ * axes: light paper / high-contrast-serif / warm accent
+ */
+:root {
+  /* Colour — light (default) */
+  --color-paper: oklch(96.5% 0.012 85);
+  --color-paper-2: oklch(93.8% 0.014 83);
+  --color-card: oklch(94.6% 0.013 84);
+  --color-ink: oklch(19% 0.012 250);
+  --color-ink-2: oklch(45% 0.012 250);
+  --color-rule: oklch(87% 0.01 85);
+  --color-control: oklch(60% 0.012 85);
+  --color-accent: oklch(47% 0.13 42);
+  --color-accent-ink: oklch(44% 0.135 42);
+  --color-accent-on: oklch(97% 0.01 85);
+  --color-focus: oklch(47% 0.13 42);
+
+  /* Type */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display-l: clamp(3.25rem, 0.6rem + 11.3vw, 8rem);
+  --text-display-m: clamp(2.75rem, 1.2rem + 6.6vw, 5.5rem);
+  --text-display-s: clamp(2.25rem, 1.4rem + 3.6vw, 3.5rem);
+  --tracking-display: -0.02em;
+  --tracking-micro: 0.14em;
+
+  /* Space — 4pt */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Line + shape */
+  --rule-hairline: 1px;
+  --radius: 0.125rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-slow: 500ms;
+}
+
+:root.dark {
+  --color-paper: oklch(17% 0.01 250);
+  --color-paper-2: oklch(21% 0.012 250);
+  --color-card: oklch(21% 0.012 250);
+  --color-ink: oklch(95% 0.01 85);
+  --color-ink-2: oklch(69% 0.01 85);
+  --color-rule: oklch(32% 0.01 250);
+  --color-control: oklch(55% 0.01 250);
+  --color-accent: oklch(62% 0.135 45);
+  --color-accent-ink: oklch(72% 0.13 48);
+  --color-accent-on: oklch(15% 0.01 250);
+  --color-focus: oklch(62% 0.135 45);
+}
