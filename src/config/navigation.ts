@@ -1,14 +1,20 @@
 import type { FooterColumn, NavLink } from "@/types";
 
+/**
+ * Navegação principal — quatro itens.
+ *
+ * "Work" aponta para /projects: o rótulo encurtou na redução de 2026-12, a
+ * rota não, para não quebrar link existente nem o que já está indexado.
+ */
 export const headerNav: NavLink[] = [
   { label: "Solutions", href: "/solutions" },
-  { label: "Projects", href: "/projects" },
+  { label: "Work", href: "/projects" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const headerCta: NavLink = {
-  label: "Start a Project",
+  label: "Start a project",
   href: "/contact",
 };
 
@@ -20,21 +26,21 @@ export function buildFooterColumns(contactEmail: string): FooterColumn[] {
         { label: "Web & Digital Experience", href: "/solutions/web-digital-experience" },
         { label: "Business Software", href: "/solutions/business-software" },
         { label: "Automation & AI", href: "/solutions/automation-ai" },
-        { label: "Custom Software", href: "/solutions/custom-software-development" },
+        { label: "Custom Development", href: "/solutions/custom-software-development" },
       ],
     },
     {
       title: "Studio",
       links: [
         { label: "About Aster", href: "/about" },
-        { label: "Projects", href: "/projects" },
+        { label: "Work", href: "/projects" },
         { label: "Our process", href: "/#process" },
       ],
     },
     {
       title: "Contact",
       links: [
-        { label: "Start a Project", href: "/contact" },
+        { label: "Start a project", href: "/contact" },
         { label: contactEmail, href: `mailto:${contactEmail}` },
       ],
     },

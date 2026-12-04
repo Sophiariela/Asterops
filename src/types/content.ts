@@ -1,9 +1,16 @@
 import type { CtaLink } from "./common";
 
+/**
+ * Introdução de seção.
+ *
+ * `description` é opcional de propósito: na home a redução de 2026-12 tirou o
+ * parágrafo de apoio de quase toda seção — título e olho bastam, e o texto
+ * longo vive na página interna do assunto.
+ */
 export interface SectionIntro {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
 }
 
 export interface ProcessStep {
@@ -17,22 +24,23 @@ export interface ValueItem {
   description: string;
 }
 
+/**
+ * Copy da home — cinco blocos.
+ *
+ * hero → o que fazemos → trabalho selecionado → como trabalhamos → fechamento.
+ * Catálogo completo em /solutions, projeto em /projects, dúvida na página da
+ * solução. A home não repete nenhum dos três.
+ */
 export interface HomeContent {
   hero: {
-    eyebrow: string;
     headline: string;
     description: string;
     primaryCta: CtaLink;
     secondaryCta: CtaLink;
-    /** Legenda da composição visual — nomeia os projetos reais mostrados. */
-    proofCaption: string;
   };
-  whatWeBuild: SectionIntro;
-  featured: SectionIntro;
+  whatWeDo: SectionIntro;
   selectedWork: SectionIntro;
   process: SectionIntro & { steps: ProcessStep[] };
-  whyAster: SectionIntro & { items: ValueItem[] };
-  faq: SectionIntro;
   finalCta: {
     title: string;
     description: string;

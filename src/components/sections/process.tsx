@@ -3,38 +3,41 @@ import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { homeContent } from "@/config/content";
 
 /**
- * Processo de entrega, em cinco etapas.
+ * "How we work" — três etapas.
  *
- * Numeração em coluna estreita e texto em coluna larga — sem diagrama e sem
- * ícone comemorativo por etapa. É uma lista ordenada de verdade, porque a
- * ordem é a informação.
+ * Eram cinco (discovery, scope, design & development, testing & launch,
+ * support). A home agora diz a forma do processo; o detalhe de cada etapa é
+ * assunto da conversa e da proposta, não de parágrafo em página pública.
+ *
+ * `id="process"` é obrigatório: o rodapé linka /#process.
+ *
+ * `<ol>` porque a ordem é a informação — no desktop as três colunas lado a
+ * lado, no mobile empilhadas, cada uma com o seu fio em cima.
  */
 export function Process() {
   const { process } = homeContent;
 
   return (
-    <section id="process" className="scroll-mt-24 border-b border-border/60 px-6 py-24">
+    <section
+      id="process"
+      className="scroll-mt-24 border-b border-border/60 px-6 py-24 sm:py-28 lg:py-32"
+    >
       <div className="mx-auto max-w-container">
-        <SectionHeading
-          eyebrow={process.eyebrow}
-          title={process.title}
-          description={process.description}
-        />
+        <SectionHeading eyebrow={process.eyebrow} title={process.title} />
 
-        <RevealGroup as="ul" className="mt-14 flex flex-col border-t border-border/60">
+        <RevealGroup
+          as="ol"
+          className="mt-14 grid gap-12 sm:mt-16 sm:grid-cols-3 sm:gap-8 lg:gap-16"
+        >
           {process.steps.map((step) => (
-            <RevealItem
-              key={step.step}
-              as="li"
-              className="grid gap-3 border-b border-border/60 py-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10"
-            >
-              <span className="font-mono text-sm tracking-[0.18em] text-accent-ink sm:pt-0.5">
+            <RevealItem key={step.step} as="li" className="flex flex-col gap-3 border-t border-border/60 pt-6">
+              <span className="font-mono text-xs tracking-[0.18em] text-accent-ink">
                 {step.step}
               </span>
-              <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] sm:gap-10">
-                <h3 className="text-base font-medium text-foreground">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-              </div>
+              <h3 className="text-lg font-medium tracking-tight text-foreground sm:text-xl">
+                {step.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
             </RevealItem>
           ))}
         </RevealGroup>

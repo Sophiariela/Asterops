@@ -9,126 +9,56 @@ import type { AboutContent, CommercialModelCopy, ContactContent, HomeContent } f
  */
 export const homeContent: HomeContent = {
   hero: {
-    eyebrow: "Digital Products & Software Studio",
-    headline: "Digital products. Powerful software. Built around your business.",
+    headline: "Digital products. Built around your business.",
     description:
-      "Aster designs and develops websites, applications, business systems, and automation that turn complex needs into practical digital solutions.",
-    primaryCta: { label: "Start a Project", href: "/contact" },
-    secondaryCta: { label: "Explore Solutions", href: "/solutions" },
-    proofCaption: "Shipped by Aster — Good Vibes Va’a and Fulô Crochet.",
+      "Websites, software and automation designed to make businesses work better.",
+    primaryCta: { label: "Start a project", href: "/contact" },
+    secondaryCta: { label: "Explore our work", href: "/projects" },
   },
 
-  whatWeBuild: {
-    eyebrow: "What we build",
-    title: "Four ways we build digital infrastructure.",
-    description:
-      "Every engagement starts from a business requirement, not from a template. These are the four areas the studio works in — each one has its own catalogue of defined solutions, plus room for custom scope.",
-  },
-
-  featured: {
-    eyebrow: "Featured solutions",
-    title: "Where most projects start.",
-    description:
-      "A selection of the solutions clients ask for most. Each one has a dedicated page explaining what it does, who it is for, and how it gets built.",
+  whatWeDo: {
+    eyebrow: "What we do",
+    title: "Four ways the studio builds.",
   },
 
   selectedWork: {
     eyebrow: "Selected work",
-    title: "What the studio has shipped.",
-    description:
-      "Real projects, labelled for what they are — client work, internal product, or prototype. No invented clients, no borrowed logos, no performance numbers we cannot show you.",
+    title: "Projects in production.",
   },
 
   process: {
-    eyebrow: "Our process",
-    title: "How a project actually runs.",
-    description:
-      "The same five stages whether we are building a landing page or a custom platform. What changes is the depth of each one, and that gets agreed in writing before development starts.",
+    eyebrow: "How we work",
+    title: "Three stages, scoped in writing.",
     steps: [
       {
         step: "01",
-        title: "Discovery",
+        title: "Strategy",
         description:
-          "We map how the business works today: the goal, the constraints, the people who will use the thing, and what is actually breaking.",
+          "Understanding the business, defining requirements and planning the right solution.",
       },
       {
         step: "02",
-        title: "Strategy & scope",
-        description:
-          "We define the solution, the feature set, and the technical approach — written down, with what is in scope and what is explicitly out of it.",
+        title: "Development",
+        description: "Designing and building the product around real business needs.",
       },
       {
         step: "03",
-        title: "Design & development",
-        description:
-          "Interface and engineering together: the product gets designed and built, with checkpoints you can see rather than a silent build phase.",
-      },
-      {
-        step: "04",
-        title: "Testing & launch",
-        description:
-          "Real flows get exercised before release — then deployment, domain and environment configuration, and handover with documentation.",
-      },
-      {
-        step: "05",
-        title: "Ongoing support",
-        description:
-          "Maintenance, monitoring and improvements, according to the agreement. Optional, and priced separately from the build.",
+        title: "Delivery",
+        description: "Testing, launching and providing ongoing support when required.",
       },
     ],
   },
 
-  whyAster: {
-    eyebrow: "Why Aster",
-    title: "A studio that commits to the scope it signs.",
-    description:
-      "No awards to cite and no invented statistics. What we can tell you is how the work is run.",
-    items: [
-      {
-        title: "Built around real requirements",
-        description:
-          "The architecture follows the business process, not the other way around. If a requirement does not survive discovery, it does not get built.",
-      },
-      {
-        title: "Technical decisions with a business reason",
-        description:
-          "Every choice — framework, database, hosting, integration — gets made against cost, maintenance burden and what the team can actually operate.",
-      },
-      {
-        title: "Architecture you can extend",
-        description:
-          "Projects are structured so the next phase is an addition, not a rewrite. You can start with one piece and grow into the rest.",
-      },
-      {
-        title: "A scope you can read",
-        description:
-          "Deliverables, exclusions, commercial model and timeline are written before development starts, so there is no argument about them later.",
-      },
-      {
-        title: "Integrations treated honestly",
-        description:
-          "Anything depending on a third party — payment provider, WhatsApp Business Platform, an external API — is presented as scoped work, never as a feature that already exists.",
-      },
-      {
-        title: "Support after handover",
-        description:
-          "The studio stays reachable once the project is live. Maintenance is a defined agreement, not a favour.",
-      },
-    ],
-  },
-
-  faq: {
-    eyebrow: "FAQ",
-    title: "What clients ask before starting.",
-    description:
-      "If your question is not here, send it through the project form — you will get the same answer we would give on a call.",
-  },
-
+  /**
+   * Fechamento reaproveitado por /projects, /solutions e a página de
+   * categoria — por isso o CTA secundário continua aqui. A home renderiza
+   * só o primário, para não repetir o mesmo botão três vezes na página.
+   */
   finalCta: {
-    title: "Have a project in mind?",
-    description: "Tell us what you want to build. We’ll help define the right digital solution.",
-    primaryCta: { label: "Start Your Project", href: "/contact" },
-    secondaryCta: { label: "Explore Solutions", href: "/solutions" },
+    title: "Have something in mind?",
+    description: "Let’s turn your business needs into a digital solution.",
+    primaryCta: { label: "Start a project", href: "/contact" },
+    secondaryCta: { label: "Explore our work", href: "/projects" },
   },
 };
 
