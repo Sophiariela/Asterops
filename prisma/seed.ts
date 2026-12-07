@@ -79,22 +79,6 @@ const portfolioProjects = [
     status: "LIVE" as const,
     order: 2,
   },
-  {
-    name: "Ready Set",
-    slug: "ready-set",
-    category: "Website Development",
-    shortDescription:
-      "Brand website for a drinks product, built as a conversion-focused single-purpose site.",
-    fullDescription:
-      "A brand and product website delivered for Ready Set. Built as a focused marketing site: product presentation, brand narrative and a single clear path to action.",
-    coverImage: "/projects/ready-set-home.webp",
-    gallery: [],
-    projectUrl: "https://drinkreadyset.com",
-    technologies: ["Next.js", "React", "Tailwind CSS"],
-    classification: "CLIENT_PROJECT" as const,
-    status: "DELIVERED" as const,
-    order: 3,
-  },
 ];
 
 /**

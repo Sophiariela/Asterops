@@ -72,9 +72,28 @@
     color-scheme: light;
   }
 
+  /**
+   * Menos movimento, de verdade.
+   *
+   * O `Reveal` já respeita `prefers-reduced-motion` no framer-motion, mas
+   * isso não alcança animação declarada em CSS — accordion do Radix,
+   * `tailwindcss-animate`, transição de cor de botão. Esta regra fecha o
+   * resto: duração quase zero em vez de `animation: none`, porque `none`
+   * cancela o evento `animationend` de que alguns componentes dependem
+   * para desmontar.
+   */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 

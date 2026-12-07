@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
-import { WhatWeBuild } from "@/components/sections/what-we-build";
-import { FeaturedSolutions } from "@/components/sections/featured-solutions";
+import { SolutionsSection } from "@/components/sections/solutions-section";
 import { SelectedWork } from "@/components/sections/selected-work";
 import { Process } from "@/components/sections/process";
 import { WhyAster } from "@/components/sections/why-aster";
@@ -14,7 +13,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Aster — Digital Products & Software Studio",
+  title: "Digital Products & Software Studio",
   description: siteConfig.description,
   path: "/",
 });
@@ -27,12 +26,16 @@ export const metadata: Metadata = buildMetadata({
 export const revalidate = 60;
 
 /**
- * Home: oito blocos, numa ordem só.
+ * Home: seis blocos, numa ordem só.
  *
- * hero → o que construímos → soluções em destaque → trabalho selecionado →
- * processo → por que a Aster → dúvidas → fechamento. A profundidade de cada
- * assunto vive em /solutions, na página de cada solução e em /projects —
- * aqui nada se repete.
+ * hero → o que construímos (explorável) → trabalho selecionado (case que
+ * abre) → processo (três etapas selecionáveis) → como trabalhamos →
+ * dúvidas → fechamento.
+ *
+ * Eram oito. "What we build" e "Featured solutions" diziam a mesma coisa em
+ * dez cartões — viraram um seletor só, onde a profundidade aparece por
+ * escolha em vez de por rolagem. A profundidade completa continua em
+ * /solutions, na página de cada solução e em /projects.
  */
 export default async function HomePage() {
   const settings = await getSiteSettings();
@@ -40,8 +43,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero settings={settings} />
-      <WhatWeBuild />
-      <FeaturedSolutions />
+      <SolutionsSection />
       <SelectedWork />
       <Process />
       <WhyAster />
