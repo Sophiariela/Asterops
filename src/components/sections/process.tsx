@@ -1,44 +1,43 @@
+import { SectionHeading } from "@/components/shared/section-heading";
+import { RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { homeContent } from "@/config/content";
 
 /**
- * "How we work" — faixa invertida.
+ * Processo de entrega, em cinco etapas.
  *
- * É o único lugar da página onde o chão troca: `bg-foreground text-background`
- * inverte sozinho nos dois temas, então no claro é tinta sobre papel virado
- * do avesso e no escuro é o oposto. A troca dura de cor é a divisória que o
- * macro Marquee pede, e serve para que a seção não seja mais uma faixa
- * branca com três colunas.
- *
- * Os numerais são grandes e em display, não rótulos mono: depois de duas
- * seções de microtipografia, mudar a textura do número é o que evita a
- * sensação de repetição.
- *
- * `id="process"` é obrigatório — o rodapé linka /#process.
+ * Numeração em coluna estreita e texto em coluna larga — sem diagrama e sem
+ * ícone comemorativo por etapa. É uma lista ordenada de verdade, porque a
+ * ordem é a informação.
  */
 export function Process() {
   const { process } = homeContent;
 
   return (
-    <section id="process" className="scroll-mt-24 bg-foreground text-background">
-      <div className="gutter py-24 sm:py-28 lg:py-32">
-        <h2 className="display max-w-[16ch] text-display-s">{process.title}</h2>
+    <section id="process" className="scroll-mt-24 border-b border-border/60 px-6 py-24">
+      <div className="mx-auto max-w-container">
+        <SectionHeading
+          eyebrow={process.eyebrow}
+          title={process.title}
+          description={process.description}
+        />
 
-        <ol className="mt-14 grid gap-12 sm:mt-20 sm:grid-cols-3 sm:gap-0">
-          {process.steps.map((step, index) => (
-            <li
+        <RevealGroup as="ul" className="mt-14 flex flex-col border-t border-border/60">
+          {process.steps.map((step) => (
+            <RevealItem
               key={step.step}
-              className={[
-                "flex min-w-0 flex-col gap-4",
-                index > 0 ? "sm:border-l sm:border-background/25 sm:pl-8 lg:pl-12" : "",
-                index < 2 ? "sm:pr-8 lg:pr-12" : "",
-              ].join(" ")}
+              as="li"
+              className="grid gap-3 border-b border-border/60 py-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10"
             >
-              <span className="display text-5xl text-background/45 lg:text-6xl">{step.step}</span>
-              <h3 className="display text-2xl lg:text-[1.75rem]">{step.title}</h3>
-              <p className="text-sm leading-relaxed text-background/75">{step.description}</p>
-            </li>
+              <span className="font-mono text-sm tracking-[0.18em] text-accent-ink sm:pt-0.5">
+                {step.step}
+              </span>
+              <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,0.5fr)_minmax(0,1fr)] sm:gap-10">
+                <h3 className="text-base font-medium text-foreground">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+              </div>
+            </RevealItem>
           ))}
-        </ol>
+        </RevealGroup>
       </div>
     </section>
   );

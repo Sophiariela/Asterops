@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+import { getServiceIcon } from "@/lib/service-icons";
 
 interface CategoryCardProps {
   category: {
@@ -6,44 +9,60 @@ interface CategoryCardProps {
     name: string;
     slug: string;
     tagline: string;
+    description: string;
+    icon: string;
   };
+  /** Títulos das soluções da categoria, listados como prévia do que há dentro. */
+  solutionTitles: string[];
 }
 
 /**
- * Linha de categoria — uma das quatro frentes.
+ * Cartão de categoria — as quatro frentes do estúdio.
  *
- * É uma linha de índice impresso, não um cartão. Nenhuma moldura, nenhum
- * canto arredondado, nenhum ícone: a divisória é o fio entre as linhas, e a
- * hierarquia vem do tamanho do nome contra o resto.
- *
- * Grade 12: numeral (1) · nome (5) · frase (5, a partir da 7) · seta (1).
- * No hover a linha inteira clareia um grau, o numeral vira siena e o nome
- * anda 4px — três sinais pequenos em vez de um cartão que levanta.
+ * Lista os títulos das soluções em vez de só prometer a área: quem chega na
+ * home precisa entender o que existe dentro antes de clicar.
  */
-export function CategoryCard({ category }: CategoryCardProps) {
+export function CategoryCard({ category, solutionTitles }: CategoryCardProps) {
+  const Icon = getServiceIcon(category.icon);
+
   return (
     <Link
       href={`/solutions/${category.slug}`}
-      className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 gap-y-3 border-b border-border py-7 transition-colors duration-300 hover:bg-paper2 focus-visible:bg-paper2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:py-9 lg:grid-cols-12 lg:gap-x-8 lg:py-10"
+      className="group flex h-full flex-col gap-5 rounded-xl border border-border bg-card p-8 transition-colors hover:border-accent/40 focus-visible:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
     >
-      <span className="micro text-muted-foreground transition-colors duration-300 group-hover:text-accent-ink lg:col-span-1">
-        {category.code}
+      <div className="flex items-start justify-between gap-4">
+        <span className="flex h-10 w-10 items-center justify-center rounded-md border border-accent/30 bg-accent/10 text-accent-ink">
+          <Icon className="h-[18px] w-[18px]" aria-hidden />
+        </span>
+        <span className="font-mono text-xs tracking-[0.18em] text-muted-foreground/70">
+          {category.code}
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h3 className="text-lg font-medium tracking-tight text-foreground">{category.name}</h3>
+        <p className="text-sm font-medium text-accent-ink">{category.tagline}</p>
+      </div>
+
+      <p className="text-sm leading-relaxed text-muted-foreground">{category.description}</p>
+
+      {solutionTitles.length > 0 ? (
+        <ul className="flex flex-col gap-1.5 border-t border-border/60 pt-5">
+          {solutionTitles.map((title) => (
+            <li key={title} className="text-sm text-muted-foreground">
+              {title}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-foreground transition-colors group-hover:text-accent-ink">
+        View category
+        <ArrowRight
+          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+          aria-hidden
+        />
       </span>
-
-      <h3 className="display min-w-0 text-[1.75rem] leading-[1.05] transition-transform duration-300 ease-out-quint group-hover:translate-x-1 motion-reduce:transition-none sm:text-4xl lg:col-span-5 lg:text-[2.5rem]">
-        {category.name}
-      </h3>
-
-      <span
-        aria-hidden
-        className="micro justify-self-end text-muted-foreground transition-transform duration-300 ease-out-quint group-hover:translate-x-1 motion-reduce:transition-none lg:order-last lg:col-span-1"
-      >
-        →
-      </span>
-
-      <p className="col-span-full min-w-0 text-sm leading-relaxed text-muted-foreground sm:text-base lg:col-span-5 lg:col-start-7">
-        {category.tagline}
-      </p>
     </Link>
   );
 }
