@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { FAQ_FALLBACK_CATEGORY, faqCategoryIds } from "@/config/faq";
+
 /**
  * Schemas compartilhados entre a rota de coleção e a de item.
  *
@@ -17,6 +19,11 @@ export const faqSchema = z.object({
   answer: z.string().min(1),
   published: z.boolean().default(true),
   order: z.number().int().default(0),
+  // Lista fechada: a página /faq agrupa por este valor, então um valor
+  // livre criaria seção fantasma que nunca renderiza.
+  category: z
+    .enum(faqCategoryIds as [string, ...string[]])
+    .default(FAQ_FALLBACK_CATEGORY),
 });
 
 export const categorySchema = z.object({

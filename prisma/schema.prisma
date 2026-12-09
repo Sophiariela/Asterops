@@ -239,6 +239,12 @@ model FaqEntry {
   answer    String
   published Boolean  @default(true)
   order     Int      @default(0)
+  /// Categoria na página /faq. O valor é um `id` de `src/config/faq.ts`.
+  ///
+  /// Coluna aditiva com default: a página agrupa sem adivinhar e linha
+  /// antiga continua legível. Entrada nova nasce em SERVICES até o painel
+  /// dizer outra coisa.
+  category  String   @default("SERVICES")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

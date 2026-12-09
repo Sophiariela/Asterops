@@ -111,3 +111,26 @@ export function startProjectHref(options?: { category?: string; service?: string
   const query = params.toString();
   return query ? `/contact?${query}` : "/contact";
 }
+
+/**
+ * Índice de soluções por slug.
+ *
+ * A navegação fala em seis frentes e cada frente é um conjunto de slugs de
+ * `Service` (ver `config/services.ts`). Este índice permite resolver esses
+ * slugs numa consulta só, em vez de uma por frente. `cache` garante uma
+ * passada por render mesmo com o explorador e o rodapé pedindo juntos.
+ */
+export const getSolutionIndex = cache(async () => {
+  const services = await safeQuery(
+    "solution index",
+    () =>
+      prisma.service.findMany({
+        where: { active: true },
+        orderBy: { order: "asc" },
+        include: { category: true },
+      }),
+    [],
+  );
+
+  return new Map(services.map((service) => [service.slug, service]));
+});

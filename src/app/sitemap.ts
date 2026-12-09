@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { publishedPosts } from "@/config/blog";
 import { siteConfig } from "@/config/site";
 import { prisma } from "@/lib/prisma";
 import { safeQuery } from "@/lib/safe-query";
@@ -8,8 +9,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/solutions",
+    "/who-we-serve",
     "/projects",
     "/about",
+    "/faq",
+    "/blog",
     "/contact",
     "/legal/privacy",
     "/legal/terms",
@@ -28,7 +32,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
   const projectRoutes = projects.map((project) => `/projects/${project.slug}`);
 
-  const routes = [...staticRoutes, ...projectRoutes];
+  // Artigo publicado entra aqui. Enquanto a lista está vazia, não acrescenta
+  // nada — e o dia em que o primeiro texto for publicado, ele já é indexável.
+  const postRoutes = publishedPosts().map((post) => `/blog/${post.slug}`);
+
+  const routes = [...staticRoutes, ...projectRoutes, ...postRoutes];
 
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,

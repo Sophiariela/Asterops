@@ -113,7 +113,12 @@ export function Hero({ settings }: { settings: SiteSettings }) {
             </figure>
           </div>
 
-          <p className="mt-14 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground sm:mt-6">
+          {/* O celular sobreposto desce 40px abaixo da moldura (-bottom-10).
+              Sem recuo, ele cobria o comeco da legenda a partir de `sm` — a
+              linha aparecia como "— Good Vibes Va'a e Fulo Crochet", sem o
+              "Shipped by Aster". O recuo a esquerda comeca depois do
+              celular, nas mesmas larguras em que ele existe. */}
+          <p className="mt-14 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground sm:mt-6 sm:pl-[170px] lg:pl-[190px]">
             {hero.proofCaption}
           </p>
         </Reveal>

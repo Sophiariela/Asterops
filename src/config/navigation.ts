@@ -1,40 +1,57 @@
 import type { FooterColumn, NavLink } from "@/types";
 
-export const headerNav: NavLink[] = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+import { serviceAreas } from "@/config/services";
+
+/**
+ * Navegação principal.
+ *
+ * Dois itens abrem mega menu (`megaMenu`), o resto é link direto. O rótulo
+ * continua aqui e não dentro do componente, para o celular e o desktop
+ * lerem a mesma lista.
+ *
+ * "Projects" saiu do topo porque a estrutura pedida tem seis itens e esse
+ * não é um deles. O portfólio não ficou órfão: entra como linha de destaque
+ * no mega menu de Services e segue no rodapé.
+ */
+export type HeaderNavItem =
+  | { kind: "link"; label: string; href: string }
+  | { kind: "megaMenu"; label: string; href: string; menu: "services" | "segments" };
+
+export const headerNav: HeaderNavItem[] = [
+  { kind: "megaMenu", label: "Services", href: "/solutions", menu: "services" },
+  { kind: "megaMenu", label: "Who we serve", href: "/who-we-serve", menu: "segments" },
+  { kind: "link", label: "Blog", href: "/blog" },
+  { kind: "link", label: "About Us", href: "/about" },
+  { kind: "link", label: "FAQ", href: "/faq" },
 ];
 
+/** Botão em destaque, à direita. */
 export const headerCta: NavLink = {
-  label: "Start a Project",
+  label: "Contact Us",
   href: "/contact",
 };
 
 export function buildFooterColumns(contactEmail: string): FooterColumn[] {
   return [
     {
-      title: "Solutions",
-      links: [
-        { label: "Web & Digital Experience", href: "/solutions/web-digital-experience" },
-        { label: "Business Software", href: "/solutions/business-software" },
-        { label: "Automation & AI", href: "/solutions/automation-ai" },
-        { label: "Custom Software", href: "/solutions/custom-software-development" },
-      ],
+      title: "Services",
+      links: serviceAreas.map((area) => ({ label: area.name, href: area.href })),
     },
     {
       title: "Studio",
       links: [
         { label: "About Aster", href: "/about" },
+        { label: "Who we serve", href: "/who-we-serve" },
         { label: "Projects", href: "/projects" },
+        { label: "Blog", href: "/blog" },
         { label: "Our process", href: "/#process" },
       ],
     },
     {
       title: "Contact",
       links: [
-        { label: "Start a Project", href: "/contact" },
+        { label: "Contact Us", href: "/contact" },
+        { label: "FAQ", href: "/faq" },
         { label: contactEmail, href: `mailto:${contactEmail}` },
       ],
     },

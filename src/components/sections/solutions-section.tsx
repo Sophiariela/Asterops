@@ -1,59 +1,55 @@
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
-import {
-  SolutionsExplorer,
-  type ExplorerArea,
-} from "@/components/solutions/solutions-explorer";
+import { SolutionsExplorer, type ExplorerArea } from "@/components/solutions/solutions-explorer";
 import { homeContent } from "@/config/content";
-import { getCategories, solutionHref, startProjectHref } from "@/lib/catalog";
+import { serviceAreas } from "@/config/services";
+import { getSolutionIndex, solutionHref, startProjectHref } from "@/lib/catalog";
 
 /**
- * "What we build", agora explorável.
+ * "What we build", explorável — costura entre a taxonomia e o catálogo.
  *
- * Esta é a costura entre banco e copy: nome, código, tagline e lista de
- * soluções vêm da `ServiceCategory` (então o painel continua mandando no
- * que aparece), e a explicação de posicionamento vem de `content.ts`,
- * casada por slug. Categoria sem copy editorial cai na descrição do banco
- * em vez de desaparecer.
+ * As seis frentes vêm de `config/services.ts` (a mesma lista que o mega
+ * menu usa). A lista de soluções e as integrações de cada frente vêm do
+ * banco, resolvidas pelos slugs declarados na frente: é dado cadastrado,
+ * não texto escrito aqui. Slug que não existir mais no banco simplesmente
+ * não aparece, em vez de virar link morto.
  *
- * As integrações são deduplicadas a partir das soluções da categoria — são
- * dado cadastrado, não afirmação escrita aqui. Limite de cinco porque a
- * seção tem de continuar curta.
+ * Limite de cinco integrações porque a seção tem de continuar curta.
  */
 
 const INTEGRATION_LIMIT = 5;
 
 export async function SolutionsSection() {
   const { solutions } = homeContent;
-  const categories = await getCategories();
+  const index = await getSolutionIndex();
 
-  if (categories.length === 0) return null;
-
-  const copyBySlug = new Map(solutions.areas.map((area) => [area.slug, area]));
-
-  const areas: ExplorerArea[] = categories.map((category) => {
-    const copy = copyBySlug.get(category.slug);
+  const areas: ExplorerArea[] = serviceAreas.map((area) => {
+    const services = area.solutionSlugs
+      .map((slug) => index.get(slug))
+      .filter((service): service is NonNullable<typeof service> => Boolean(service));
 
     const integrations = Array.from(
-      new Set(category.services.flatMap((service) => service.integrations)),
+      new Set(services.flatMap((service) => service.integrations)),
     ).slice(0, INTEGRATION_LIMIT);
 
     return {
-      slug: category.slug,
-      code: category.code,
-      name: category.name,
-      tagline: category.tagline,
-      does: copy?.does || category.description,
-      problem: copy?.problem ?? "",
-      how: copy?.how ?? "",
-      solutions: category.services.map((service) => ({
-        title: service.title,
-        href: solutionHref(category.slug, service.slug),
-      })),
+      id: area.id,
+      code: area.code,
+      name: area.name,
+      panelTitle: area.panelTitle,
+      panelDescription: area.panelDescription,
+      problem: area.problem,
+      how: area.how,
+      solutions: services
+        .filter((service) => service.category)
+        .map((service) => ({
+          title: service.title,
+          href: solutionHref(service.category!.slug, service.slug),
+        })),
       integrations,
-      ctaLabel: copy?.ctaLabel ?? "Start a project",
-      ctaHref: startProjectHref({ category: category.name }),
-      areaHref: `/solutions/${category.slug}`,
+      ctaLabel: area.ctaLabel,
+      ctaHref: area.href,
+      contactHref: startProjectHref(),
     };
   });
 

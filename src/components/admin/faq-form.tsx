@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FAQ_FALLBACK_CATEGORY, faqCategories } from "@/config/faq";
 
 export function FaqForm({ entry }: { entry?: FaqEntry }) {
   const router = useRouter();
@@ -25,6 +26,7 @@ export function FaqForm({ entry }: { entry?: FaqEntry }) {
       answer: String(data.get("answer") ?? ""),
       published: data.get("published") === "on",
       order: Number(data.get("order") ?? 0),
+      category: String(data.get("category") ?? FAQ_FALLBACK_CATEGORY),
     };
 
     setStatus("submitting");
@@ -57,6 +59,26 @@ export function FaqForm({ entry }: { entry?: FaqEntry }) {
         <Textarea id="answer" name="answer" defaultValue={entry?.answer} rows={7} required />
         <p className="text-xs text-muted-foreground">
           Answer honestly — never promise a timeline or an integration that still depends on scope.
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="category">Category</Label>
+        <select
+          id="category"
+          name="category"
+          defaultValue={entry?.category ?? FAQ_FALLBACK_CATEGORY}
+          className="h-11 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {faqCategories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        <p className="text-xs text-muted-foreground">
+          Groups the question on the public /faq page. A category with no published question is not
+          rendered at all.
         </p>
       </div>
 

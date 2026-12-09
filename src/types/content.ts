@@ -29,28 +29,6 @@ export interface ProcessStage {
   deliverables: string[];
 }
 
-/**
- * Moldura editorial de uma das quatro frentes do estúdio.
- *
- * Liga-se ao catálogo do banco por `slug`: o nome, o código e a lista de
- * soluções vêm da `ServiceCategory`; o que está aqui é a explicação de
- * posicionamento — o que faz, que problema resolve, como funciona. Nenhum
- * número ou integração é afirmado aqui: integração verificada vem de
- * `Service.integrations`, no banco.
- */
-export interface SolutionArea {
-  /** Slug da `ServiceCategory` correspondente. */
-  slug: string;
-  /** O que esta frente faz, em uma frase. */
-  does: string;
-  /** Que problema de negócio ela resolve. */
-  problem: string;
-  /** Como o trabalho funciona na prática. */
-  how: string;
-  /** Rótulo do CTA contextual desta frente. */
-  ctaLabel: string;
-}
-
 export interface HomeContent {
   hero: {
     eyebrow: string;
@@ -61,7 +39,7 @@ export interface HomeContent {
     /** Legenda da composição visual — nomeia os projetos reais mostrados. */
     proofCaption: string;
   };
-  solutions: SectionIntro & { areas: SolutionArea[] };
+  solutions: SectionIntro;
   selectedWork: SectionIntro;
   process: SectionIntro & { stages: ProcessStage[] };
   whyAster: SectionIntro & { items: ValueItem[] };
@@ -79,6 +57,12 @@ export interface AboutContent {
   mission: { eyebrow: string; title: string; description: string };
   capabilities: ValueItem[];
   principles: ValueItem[];
+  /** Abordagem de desenvolvimento. */
+  approach: SectionIntro & { items: ValueItem[] };
+  /** Como a relação com a empresa funciona. */
+  engagement: SectionIntro & { items: ValueItem[] };
+  /** Visão sobre tecnologia e negócio. */
+  viewpoint: SectionIntro & { items: ValueItem[] };
   closingCta: {
     title: string;
     description: string;

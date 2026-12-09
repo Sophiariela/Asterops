@@ -14,7 +14,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function AboutPage() {
-  const { hero, mission, capabilities, principles, closingCta } = aboutContent;
+  const { hero, mission, capabilities, principles, approach, engagement, viewpoint, closingCta } =
+    aboutContent;
 
   return (
     <>
@@ -81,6 +82,87 @@ export default function AboutPage() {
                 <h3 className="text-base font-medium text-foreground">{principle.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {principle.description}
+                </p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* Abordagem e relação: duas seções com a MESMA informação em
+          composições diferentes de propósito — a de cima é lista numerada
+          em régua, a de baixo é par de colunas com fio divisório. Repetir a
+          mesma grade quatro vezes é o padrão que o briefing manda evitar. */}
+      <section className="border-b border-border/60 px-6 py-24">
+        <div className="mx-auto max-w-container">
+          <SectionHeading
+            eyebrow={approach.eyebrow}
+            title={approach.title}
+            description={approach.description}
+          />
+          <RevealGroup as="ul" className="mt-14 flex flex-col border-t border-border/60">
+            {approach.items.map((item, index) => (
+              <RevealItem
+                key={item.title}
+                as="li"
+                className="grid gap-3 border-b border-border/60 py-7 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10"
+              >
+                <span className="font-mono text-sm tracking-[0.18em] text-accent-ink sm:pt-0.5">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] sm:gap-10">
+                  <h3 className="text-base font-medium text-foreground">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      <section className="border-b border-border/60 px-6 py-24">
+        <div className="mx-auto grid max-w-container gap-10 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)] lg:gap-16">
+          <SectionHeading
+            eyebrow={engagement.eyebrow}
+            title={engagement.title}
+            description={engagement.description}
+          />
+          <RevealGroup as="ul" className="flex flex-col gap-8">
+            {engagement.items.map((item) => (
+              <RevealItem
+                key={item.title}
+                as="li"
+                className="flex flex-col gap-2 border-l-2 border-border/60 pl-6"
+              >
+                <h3 className="text-base font-medium text-foreground">{item.title}</h3>
+                <p className="measure text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* Visão: tipografia maior, uma afirmação por bloco. É opinião, e
+          por isso ganha escala em vez de virar cartão. */}
+      <section className="border-b border-border/60 px-6 py-24">
+        <div className="mx-auto max-w-container">
+          <SectionHeading
+            eyebrow={viewpoint.eyebrow}
+            title={viewpoint.title}
+            description={viewpoint.description}
+          />
+          <RevealGroup as="ul" className="mt-14 flex flex-col gap-10">
+            {viewpoint.items.map((item) => (
+              <RevealItem key={item.title} as="li" className="flex flex-col gap-3">
+                <h3 className="max-w-[30ch] text-xl font-medium leading-snug tracking-tight text-foreground sm:text-2xl">
+                  {item.title}
+                </h3>
+                <p className="measure text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
                 </p>
               </RevealItem>
             ))}

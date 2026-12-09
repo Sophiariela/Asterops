@@ -29,51 +29,17 @@ export const homeContent: HomeContent = {
   },
 
   /**
-   * As quatro frentes, exploráveis.
+   * Intro da seção explorável.
    *
-   * Nome, código e lista de soluções vêm da `ServiceCategory` no banco; o
-   * `slug` abaixo é a chave que liga esta copy editorial à categoria certa.
-   * Área sem copy aqui ainda aparece — cai no texto do banco.
+   * As frentes em si vivem em `config/services.ts`, que é a fonte única
+   * compartilhada com o mega menu. Duplicá-las aqui foi o que fez a home
+   * prometer quatro áreas enquanto a navegação falava em seis.
    */
   solutions: {
     eyebrow: "What we build",
-    title: "Four areas. Choose one and see how it works.",
+    title: "Six areas. Choose one and see how it works.",
     description:
-      "Each area carries its own catalogue of defined solutions, plus room for custom scope. Select one to see what it does, the problem it removes, and a working demonstration of the idea.",
-    areas: [
-      {
-        slug: "web-digital-experience",
-        does: "Websites, landing pages, storefronts and web applications — the part of the business a customer actually touches.",
-        problem:
-          "A site that looks fine but converts nobody, cannot be updated without a developer, or falls apart on the phone where most visitors arrive.",
-        how: "We structure the page around the decision a visitor has to make, build it in Next.js, and ship it with analytics and a working enquiry path from day one.",
-        ctaLabel: "Scope a web project",
-      },
-      {
-        slug: "business-software",
-        does: "CRM, booking and scheduling, dashboards, workflow and inventory systems — the software a team works inside every day.",
-        problem:
-          "The operation runs on spreadsheets, message threads and memory, so nobody can answer what happened last month without rebuilding it by hand.",
-        how: "We map the real process first, model the data underneath it, then build the screens the team needs — admin and reporting included, not sold back to you later.",
-        ctaLabel: "Scope a system",
-      },
-      {
-        slug: "automation-ai",
-        does: "Workflow automation, WhatsApp and API integrations, and AI agents with a defined job and a human escalation path.",
-        problem:
-          "The same task gets done by hand several times a day, and every handoff between tools is a person copying data from one screen into another.",
-        how: "We trace the workflow end to end, automate the steps that are genuinely repeatable, and leave the judgement calls to a person — with the escalation route written into the scope.",
-        ctaLabel: "Scope an automation",
-      },
-      {
-        slug: "custom-software-development",
-        does: "MVPs, custom platforms, and modernization of systems that already exist but no longer hold.",
-        problem:
-          "Nothing off the shelf fits how the business actually works — or the thing that did fit was built years ago and now blocks every change.",
-        how: "We phase it: a first release that solves the sharpest problem, then additions on the same architecture, so the next phase is an addition rather than a rewrite.",
-        ctaLabel: "Scope a build",
-      },
-    ],
+      "Each area carries real solutions from the catalogue, plus room for custom scope. Select one to see the problem it removes, how the work runs, and a working demonstration of the idea.",
   },
 
   selectedWork: {
@@ -196,9 +162,9 @@ export const homeContent: HomeContent = {
 export const aboutContent: AboutContent = {
   hero: {
     eyebrow: "About",
-    headline: "A studio for the software a business actually runs on.",
+    headline: "An independent studio, building technology around real business needs.",
     description:
-      "Aster is a digital products and software studio. We combine product strategy, interface design and engineering to build the digital infrastructure behind modern businesses — from the website a customer sees to the system the team works in.",
+      "Aster is an independent digital products and software studio. We combine product strategy, interface design and engineering to build the digital infrastructure behind a working business — from the website a customer sees to the system the team works in.",
   },
   mission: {
     eyebrow: "How we work",
@@ -244,6 +210,81 @@ export const aboutContent: AboutContent = {
       description: "What we deliver has to survive daily use, not just look right on launch day.",
     },
   ],
+  /** Abordagem de desenvolvimento. */
+  approach: {
+    eyebrow: "Our approach",
+    title: "The problem gets understood before anything gets built.",
+    description:
+      "Discovery is not a formality here. It is where we find out whether the thing you asked for is the thing that fixes the problem.",
+    items: [
+      {
+        title: "Requirements before architecture",
+        description:
+          "The data model follows how the business is actually shaped. Get that wrong and every screen built on top of it costs more than it should.",
+      },
+      {
+        title: "Phased, not big-bang",
+        description:
+          "A first release that solves the sharpest problem, then additions on the same foundation. Nothing depends on one switchover weekend going well.",
+      },
+      {
+        title: "Built to be operated",
+        description:
+          "Admin tooling and documentation are part of the delivery, because software nobody can edit becomes a dependency on us — and that is not a service.",
+      },
+    ],
+  },
+
+  /** Como a relação com a empresa funciona. */
+  engagement: {
+    eyebrow: "Working together",
+    title: "How an engagement actually works.",
+    description:
+      "Remote, worldwide, and direct — you talk to the people building the thing, not to an account layer in between.",
+    items: [
+      {
+        title: "You describe the problem, we define the solution",
+        description:
+          "There is no toolkit to assemble yourself and no onboarding course. Configuring, integrating and deploying is the service.",
+      },
+      {
+        title: "Scope in writing, before development",
+        description:
+          "Deliverables, explicit exclusions, commercial model and timeline are agreed up front. The commercial model depends on the type of work, so it is named per solution rather than as one monthly price.",
+      },
+      {
+        title: "Checkpoints you can open",
+        description:
+          "You get a working environment during the build, not a silent phase ending in a reveal.",
+      },
+    ],
+  },
+
+  /** Visão sobre tecnologia e negócio. */
+  viewpoint: {
+    eyebrow: "What we think",
+    title: "Technology is only worth what it removes.",
+    description:
+      "Most businesses do not need more software. They need fewer places where the same work gets done twice.",
+    items: [
+      {
+        title: "The best automation is the one you can explain",
+        description:
+          "If nobody on the team can say what a workflow does when it fails, it has moved the problem rather than solved it.",
+      },
+      {
+        title: "An integration is work, not a feature",
+        description:
+          "Anything depending on a third party — a payment provider, the WhatsApp Business Platform, an external API — gets presented as scoped work, never as something already shipped.",
+      },
+      {
+        title: "Boring architecture outlives clever architecture",
+        description:
+          "We pick the stack a future developer can pick up, because the project has to survive after the excitement of building it has passed.",
+      },
+    ],
+  },
+
   closingCta: {
     title: "Want to know what this would look like for your business?",
     description:

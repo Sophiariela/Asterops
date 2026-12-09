@@ -28,6 +28,13 @@ export type SolutionAvailability =
 export interface CatalogFaq {
   question: string;
   answer: string;
+  /**
+   * Categoria da página /faq — só usada por `homeFaq` (`FaqEntry`).
+   *
+   * A FAQ de uma solução (`ServiceFaq`) não tem categoria, e o seed mapeia
+   * aquele caso campo por campo, então o opcional aqui não vaza para lá.
+   */
+  category?: string;
 }
 
 export interface CatalogSolution {
@@ -1145,6 +1152,7 @@ export const homeFaq: CatalogFaq[] = [
   },
   {
     question: "How much does a project cost?",
+    category: "PRICING",
     answer:
       "It depends on the scope, and the commercial model depends on the type of work — fixed-scope for defined deliverables, a custom quote for software, setup plus maintenance where something has to be hosted and monitored. We do not publish prices we cannot stand behind. Tell us what you need and you get a written estimate.",
   },
@@ -1160,21 +1168,25 @@ export const homeFaq: CatalogFaq[] = [
   },
   {
     question: "Can you integrate third-party systems?",
+    category: "INTEGRATIONS",
     answer:
       "Where the other platform allows it. We verify the API against your actual account before quoting, because documentation and real behaviour often differ. If an integration is not possible as specified, you will hear that rather than a workaround that breaks later.",
   },
   {
     question: "How long does development take?",
+    category: "TIMELINES",
     answer:
       "A single landing page and a custom platform are not comparable, so we do not advertise one timeline. The schedule comes out of scoping, in writing, before development starts.",
   },
   {
     question: "Do you provide maintenance?",
+    category: "SUPPORT",
     answer:
       "Yes, as a defined agreement covering hosting, monitoring, support and improvements. It is optional and priced separately from the build — and for anything with integrations or automation, we recommend it.",
   },
   {
     question: "Can I start with a small project and expand later?",
+    category: "PRICING",
     answer:
       "Yes, and it is usually the better approach. Projects are architected so the next phase is an addition rather than a rewrite, which means starting narrow costs you nothing in the long run.",
   },
