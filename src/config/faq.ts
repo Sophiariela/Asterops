@@ -1,52 +1,49 @@
 import type { FaqCategory } from "@/types";
 
 /**
- * Categorias da página de dúvidas.
+ * Categorias da pagina de duvidas.
  *
- * O `id` é exatamente o valor gravado em `FaqEntry.category`, então o painel
- * escolhe de uma lista fechada e a página agrupa sem adivinhar.
+ * O `id` e exatamente o valor gravado em `FaqEntry.category`, entao o painel
+ * escolhe de uma lista fechada e a pagina agrupa sem adivinhar.
  *
- * A página renderiza só categoria que tem pergunta publicada. "Development
- * process" nasce vazia de propósito: o processo já está explicado, em três
- * etapas navegáveis, na home — escrever uma resposta de FAQ repetindo aquilo
- * seria conteúdo de enchimento, e inventar política comercial que ainda não
- * existe é o que o briefing proíbe.
+ * A pagina mostra so categoria que tem pergunta publicada: categoria vazia
+ * nao vira secao, e muito menos vira resposta inventada para preencher.
  */
 export const faqCategories: FaqCategory[] = [
   {
-    id: "SERVICES",
-    name: "Services",
-    description: "What the studio builds, and what it does not.",
+    id: "GENERAL",
+    name: "General Questions",
+    description: "What the studio is, and how to start.",
   },
   {
-    id: "PROCESS",
-    name: "Development process",
-    description: "How a project runs from first call to handover.",
+    id: "WEB_ECOMMERCE",
+    name: "Websites & E-commerce",
+    description: "Sites, storefronts, and what selling online actually involves.",
   },
   {
-    id: "PRICING",
-    name: "Pricing & proposals",
-    description: "How work is quoted, and what a number depends on.",
+    id: "CUSTOM_SOFTWARE",
+    name: "Custom Software",
+    description: "Bespoke systems, MVPs, and modernising what you already run.",
   },
   {
-    id: "TIMELINES",
-    name: "Project timelines",
-    description: "How long things take, and what moves the date.",
+    id: "AUTOMATION_AI",
+    name: "Automation & AI",
+    description: "Workflows, integrations, and agents with a defined job.",
   },
   {
-    id: "SUPPORT",
-    name: "Maintenance & support",
-    description: "What happens after the project is live.",
+    id: "PRICING_PROJECTS",
+    name: "Pricing & Projects",
+    description: "How work is quoted, scoped and sequenced.",
   },
   {
-    id: "INTEGRATIONS",
-    name: "Integrations",
-    description: "Connecting to payment providers, messaging and existing systems.",
+    id: "MAINTENANCE_SUPPORT",
+    name: "Maintenance & Support",
+    description: "What happens once it is live.",
   },
 ];
 
-/** Valor padrão de entrada ainda não categorizada. */
-export const FAQ_FALLBACK_CATEGORY = "SERVICES";
+/** Valor padrao de entrada ainda nao categorizada. */
+export const FAQ_FALLBACK_CATEGORY = "GENERAL";
 
 export const faqCategoryIds = faqCategories.map((category) => category.id);
 

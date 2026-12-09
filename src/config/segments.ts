@@ -14,6 +14,7 @@ import type { ClientSegment } from "@/types";
 export const clientSegments: ClientSegment[] = [
   {
     id: "local-service",
+    code: "01",
     name: "Local & Service Businesses",
     blurb: "Local operators and service providers who need presence, scheduling and automation.",
     challenge:
@@ -27,6 +28,7 @@ export const clientSegments: ClientSegment[] = [
   },
   {
     id: "retail-ecommerce",
+    code: "02",
     name: "Retail & E-commerce",
     blurb: "Brands and shops that need to sell online and run the operation behind it.",
     challenge:
@@ -40,6 +42,7 @@ export const clientSegments: ClientSegment[] = [
   },
   {
     id: "hospitality-wellness",
+    code: "03",
     name: "Hospitality & Wellness",
     blurb: "Hotels, clubs, experiences and gyms that run on reservations and capacity.",
     challenge:
@@ -53,6 +56,7 @@ export const clientSegments: ClientSegment[] = [
   },
   {
     id: "startups-founders",
+    code: "04",
     name: "Startups & Founders",
     blurb: "Founders who need an MVP, a platform or a first product in front of real users.",
     challenge:
@@ -66,6 +70,7 @@ export const clientSegments: ClientSegment[] = [
   },
   {
     id: "growing-businesses",
+    code: "05",
     name: "Growing Businesses",
     blurb: "Companies modernizing processes, connecting tools and automating operations.",
     challenge:
@@ -76,6 +81,20 @@ export const clientSegments: ClientSegment[] = [
       "A capability moves onto new architecture while the old system keeps serving, data migrates under a reversible plan, and the handoffs that were manual become triggers.",
     relatedAreaIds: ["automation", "custom", "business-software"],
     ctaLabel: "Explore solutions for growing businesses",
+  },
+  {
+    id: "professional-services",
+    code: "06",
+    name: "Professional Services",
+    blurb: "Firms billing for expertise, where the admin around the work eats the margin.",
+    challenge:
+      "Client intake, scheduling, documents and billing live in separate tools, and the handovers between them are done by a person who could be doing billable work.",
+    solution:
+      "A client portal and internal system that carries an engagement from enquiry to invoice, with the repetitive steps automated and the records in one place.",
+    example:
+      "An enquiry becomes a client record, the kickoff is scheduled against real availability, documents attach to the engagement, and the time spent re-keying data goes back into the work.",
+    relatedAreaIds: ["business-software", "automation", "custom"],
+    ctaLabel: "Explore solutions for professional services",
   },
 ];
 

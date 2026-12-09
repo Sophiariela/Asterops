@@ -20,9 +20,9 @@ import { useTabs } from "@/components/shared/use-tabs";
 
 const sections = [
   { id: "overview", name: "Overview" },
+  { id: "customers", name: "Customers" },
   { id: "bookings", name: "Bookings" },
-  { id: "clients", name: "Clients" },
-  { id: "revenue", name: "Revenue" },
+  { id: "reports", name: "Reports" },
 ];
 
 const stats = [
@@ -38,13 +38,13 @@ const bookings = [
   { ref: "BK-1045", who: "Sunset tour", when: "Wed 17:15", state: "Waitlist" },
 ];
 
-const clients = [
+const customers = [
   { name: "Returning client", stage: "Booked again", note: "3rd booking" },
   { name: "New enquiry", stage: "Awaiting reply", note: "from the website form" },
   { name: "Corporate group", stage: "Quote sent", note: "12 people, needs invoice" },
 ];
 
-const revenue = [
+const reports = [
   { label: "Week 1", share: 48 },
   { label: "Week 2", share: 61 },
   { label: "Week 3", share: 55 },
@@ -107,7 +107,7 @@ export function DashboardDemo() {
           </div>
         ) : null}
 
-        {active === 1 ? (
+        {active === 2 ? (
           <ul className="flex flex-col divide-y divide-border/60">
             {bookings.map((row) => (
               <li
@@ -128,9 +128,9 @@ export function DashboardDemo() {
           </ul>
         ) : null}
 
-        {active === 2 ? (
+        {active === 1 ? (
           <ul className="flex flex-col divide-y divide-border/60">
-            {clients.map((row) => (
+            {customers.map((row) => (
               <li
                 key={row.name}
                 className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0 last:pb-0"
@@ -147,7 +147,7 @@ export function DashboardDemo() {
 
         {active === 3 ? (
           <ul className="flex flex-col gap-2.5">
-            {revenue.map((row) => (
+            {reports.map((row) => (
               <li key={row.label} className="flex items-center gap-3">
                 <span className="w-14 shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                   {row.label}

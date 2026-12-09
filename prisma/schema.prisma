@@ -193,6 +193,16 @@ model Inquiry {
   timeline String?
   referenceUrl String?
 
+  /// Campos do formulario em tres passos (ver components/contact).
+  ///
+  /// Colunas proprias, e nao texto concatenado dentro de `message`: assim o
+  /// painel consegue filtrar por segmento mais tarde, em vez de depender de
+  /// alguem reler o paragrafo. Todas opcionais, para o pedido antigo
+  /// continuar valido.
+  businessSegment String?
+  mainChallenge   String?
+  additionalInfo  String?
+
   status    InquiryStatus @default(NEW)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
@@ -244,7 +254,7 @@ model FaqEntry {
   /// Coluna aditiva com default: a página agrupa sem adivinhar e linha
   /// antiga continua legível. Entrada nova nasce em SERVICES até o painel
   /// dizer outra coisa.
-  category  String   @default("SERVICES")
+  category  String   @default("GENERAL")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

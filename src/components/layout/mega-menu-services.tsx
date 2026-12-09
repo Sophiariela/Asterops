@@ -94,17 +94,28 @@ export function MegaMenuServices() {
           </p>
         </div>
 
-        <ul className="grid gap-x-6 gap-y-1.5 border-t border-border/60 pt-4 sm:grid-cols-2">
-          {area.features.map((feature) => (
-            <li key={feature} className="flex gap-2.5">
-              <span
-                className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-accent/70"
-                aria-hidden
-              />
-              <span className="text-xs leading-relaxed text-muted-foreground">{feature}</span>
-            </li>
-          ))}
-        </ul>
+        {/* O problema primeiro, a capacidade depois: o visitante se
+            reconhece no problema antes de se interessar pela lista. */}
+        <div className="flex flex-col gap-2 border-t border-border/60 pt-4">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            Problems it solves
+          </span>
+          <p className="measure text-xs leading-relaxed text-muted-foreground">{area.problem}</p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            Capabilities
+          </span>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
+            {area.capabilities.map((capability) => (
+              <li key={capability} className="flex items-baseline gap-2">
+                <span className="h-1 w-1 shrink-0 rounded-full bg-accent/70" aria-hidden />
+                <span className="text-xs text-muted-foreground">{capability}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* O esquema ficava no topo, espremido numa coluna estreita, e
             sobrava uma banda vazia aqui embaixo. Agora e ele que ocupa a

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { useTabs } from "@/components/shared/use-tabs";
 
 /**
- * Como uma página de negócio é estruturada.
+ * Como um site de negocio e estruturado.
  *
  * Esqueleto clicável em vez de screenshot inventado: cada bloco da página é
  * um botão, e selecionar explica qual é o trabalho daquele bloco e o que a
@@ -16,8 +16,8 @@ import { useTabs } from "@/components/shared/use-tabs";
 
 const blocks = [
   {
-    id: "fold",
-    name: "Above the fold",
+    id: "homepage",
+    name: "Homepage",
     /** Barras do esqueleto: largura relativa de cada linha. */
     skeleton: [70, 46, 30],
     job: "Say what the business does, who it is for, and what to do next — inside one screen.",
@@ -28,8 +28,8 @@ const blocks = [
     ],
   },
   {
-    id: "offer",
-    name: "What you do",
+    id: "services",
+    name: "Services",
     skeleton: [40, 88, 88],
     job: "Turn a flat list of services into something a visitor can select themselves from.",
     builds: [
@@ -39,21 +39,21 @@ const blocks = [
     ],
   },
   {
-    id: "proof",
-    name: "Proof",
+    id: "about",
+    name: "About",
     skeleton: [34, 62, 62, 44],
     job: "Answer the only question a sceptical visitor is actually asking: why believe you.",
     builds: [
-      "Real work with real screenshots, linked to the live thing",
-      "Context for each project — the problem, then what got built",
-      "No stock mockups and no borrowed logos",
+      "Who does the work, and how the work is run",
+      "Real projects with real screenshots, linked to the live thing",
+      "No stock mockups, borrowed logos or invented numbers",
     ],
   },
   {
-    id: "enquiry",
-    name: "Enquiry",
+    id: "contact",
+    name: "Contact",
     skeleton: [52, 100, 100, 36],
-    job: "Make getting in touch the easiest thing on the page, and make the lead land somewhere.",
+    job: "Make getting in touch the easiest thing on the page, and make the enquiry land somewhere.",
     builds: [
       "A form that validates before it submits, and says what went wrong",
       "A notification to you, so nothing sits unread",
@@ -71,7 +71,7 @@ export function WebsiteStructureDemo() {
       {/* O esqueleto da página é o próprio seletor. */}
       <div
         role="tablist"
-        aria-label="Sections of a business website"
+        aria-label="Pages of a business website"
         onKeyDown={onKeyDown}
         className="flex flex-col gap-2"
       >

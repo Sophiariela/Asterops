@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Reveal } from "@/components/shared/reveal";
-import { FaqAccordion } from "@/components/shared/faq-accordion";
+import { FaqBrowser } from "@/components/shared/faq-browser";
 import { CtaSection } from "@/components/sections/cta-section";
 import { faqCategories } from "@/config/faq";
 import { homeContent } from "@/config/content";
@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 export const revalidate = 60;
 
 /**
- * Página de dúvidas.
+ * Pagina de duvidas.
  *
  * As perguntas vêm do banco (`FaqEntry`), então o painel continua mandando
  * no conteúdo. A categoria é a coluna nova, e a ordem das seções vem de
@@ -46,7 +46,9 @@ export default async function FaqPage() {
   const groups = faqCategories
     .map((category) => ({
       category,
-      items: entries.filter((entry) => entry.category === category.id),
+      items: entries
+        .filter((entry) => entry.category === category.id)
+        .map((entry) => ({ question: entry.question, answer: entry.answer })),
     }))
     .filter((group) => group.items.length > 0);
 
@@ -84,48 +86,18 @@ export default async function FaqPage() {
         </div>
       </section>
 
-      {groups.length === 0 ? (
-        <section className="border-b border-border/60 px-6 py-20">
-          <div className="mx-auto max-w-container">
+      <section className="border-b border-border/60 px-6 py-16">
+        <div className="mx-auto max-w-container">
+          {groups.length === 0 ? (
             <p className="measure text-sm leading-relaxed text-muted-foreground">
               The questions are being updated. Send yours through the project form and you will get
               the same answer we would publish here.
             </p>
-          </div>
-        </section>
-      ) : (
-        groups.map((group) => (
-          <section
-            key={group.category.id}
-            id={group.category.id.toLowerCase()}
-            className="scroll-mt-24 border-b border-border/60 px-6 py-16"
-          >
-            {/* Duas colunas: o rótulo da categoria à esquerda, as perguntas à
-                direita. Difere do empilhado das outras páginas e mantém o
-                accordion numa medida legível. */}
-            <div className="mx-auto grid max-w-container gap-8 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] lg:gap-16">
-              <div className="flex flex-col gap-2 lg:sticky lg:top-24 lg:self-start">
-                <h2 className="text-xl font-medium tracking-tight text-foreground">
-                  {group.category.name}
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {group.category.description}
-                </p>
-                <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
-                  {group.items.length} {group.items.length === 1 ? "question" : "questions"}
-                </span>
-              </div>
-
-              <FaqAccordion
-                items={group.items.map((item) => ({
-                  question: item.question,
-                  answer: item.answer,
-                }))}
-              />
-            </div>
-          </section>
-        ))
-      )}
+          ) : (
+            <FaqBrowser groups={groups} />
+          )}
+        </div>
+      </section>
 
       <CtaSection {...homeContent.finalCta} />
     </>

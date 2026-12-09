@@ -54,7 +54,12 @@ export function Process() {
                   "sm:rounded-none sm:border-0 sm:border-t-2 sm:px-0 sm:pr-8 sm:pt-5",
                   selected
                     ? "border-accent/50 bg-accent/[0.07] sm:border-t-accent sm:bg-transparent"
-                    : "border-border/70 hover:bg-secondary/60 sm:border-t-border/60 sm:hover:bg-transparent",
+                    : "border-border/70 hover:bg-secondary/60 sm:hover:bg-transparent",
+                  // Indicador de progresso: etapa ja percorrida mantem o
+                  // fio em bronze esmaecido, entao a regua le como uma
+                  // barra que avanca e nao como tres abas soltas.
+                  !selected && index < active && "sm:border-t-accent/40",
+                  !selected && index > active && "sm:border-t-border/60",
                 )}
               >
                 <span

@@ -27,8 +27,14 @@ export interface ServiceArea {
   problem: string;
   /** Como o trabalho funciona na prática. Usado no explorador da home. */
   how: string;
-  /** Funcionalidades principais — curtas, quatro no máximo. */
-  features: string[];
+  /**
+   * O que a frente entrega, em substantivos curtos.
+   *
+   * Eram frases ("Structure built around one primary action"), que no painel
+   * viravam uma segunda descrição. Substantivo curto é escaneável e cabe em
+   * duas colunas sem quebrar.
+   */
+  capabilities: string[];
   /** Rota existente da frente. */
   href: string;
   ctaLabel: string;
@@ -46,6 +52,8 @@ export interface ServiceArea {
  */
 export interface ClientSegment {
   id: string;
+  /** Numeracao editorial em mono: "01".."06". */
+  code: string;
   name: string;
   blurb: string;
   challenge: string;

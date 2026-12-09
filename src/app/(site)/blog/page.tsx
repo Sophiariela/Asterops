@@ -155,8 +155,16 @@ export default function BlogPage() {
                         {post.excerpt}
                       </p>
                     </div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
-                      {post.readingMinutes} min
+                    <span className="flex flex-wrap items-baseline gap-x-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
+                      <time dateTime={post.publishedAt}>
+                        {new Date(post.publishedAt).toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </time>
+                      <span aria-hidden>·</span>
+                      <span>{post.readingMinutes} min read</span>
                     </span>
                   </Link>
                 </li>

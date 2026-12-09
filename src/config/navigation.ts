@@ -9,9 +9,8 @@ import { serviceAreas } from "@/config/services";
  * continua aqui e não dentro do componente, para o celular e o desktop
  * lerem a mesma lista.
  *
- * "Projects" saiu do topo porque a estrutura pedida tem seis itens e esse
- * não é um deles. O portfólio não ficou órfão: entra como linha de destaque
- * no mega menu de Services e segue no rodapé.
+ * "Work" aponta para /projects: a rota do portfolio nao mudou de nome, so o
+ * rotulo, que passa a falar a lingua do visitante em vez da do banco.
  */
 export type HeaderNavItem =
   | { kind: "link"; label: string; href: string }
@@ -20,6 +19,7 @@ export type HeaderNavItem =
 export const headerNav: HeaderNavItem[] = [
   { kind: "megaMenu", label: "Services", href: "/solutions", menu: "services" },
   { kind: "megaMenu", label: "Who we serve", href: "/who-we-serve", menu: "segments" },
+  { kind: "link", label: "Work", href: "/projects" },
   { kind: "link", label: "Blog", href: "/blog" },
   { kind: "link", label: "About Us", href: "/about" },
   { kind: "link", label: "FAQ", href: "/faq" },

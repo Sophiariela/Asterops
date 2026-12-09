@@ -150,21 +150,38 @@ export function StorefrontDemo() {
             <ul className="mt-3 flex flex-col gap-2">
               {lines.map(({ item, qty }) => (
                 <li key={item.id} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-muted-foreground">
-                    {item.name} <span className="font-mono text-xs">×{qty}</span>
-                  </span>
+                  <span className="truncate text-muted-foreground">{item.name}</span>
                   <span className="flex items-center gap-3">
                     <span className="font-mono text-xs text-foreground">
                       {money(qty * item.price)}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => remove(item.id)}
-                      aria-label={`Remove one ${item.name}`}
-                      className="rounded border border-border px-1.5 font-mono text-xs leading-5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      −
-                    </button>
+                    {/* Controle de quantidade de verdade: tira e poe. So
+                        "remover" obrigava a voltar ao produto para somar
+                        mais um. */}
+                    <span className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => remove(item.id)}
+                        aria-label={`Remove one ${item.name}`}
+                        className="h-6 w-6 rounded border border-border font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        −
+                      </button>
+                      <span
+                        className="w-5 text-center font-mono text-xs text-foreground"
+                        aria-label={`${qty} in cart`}
+                      >
+                        {qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => add(item.id)}
+                        aria-label={`Add one more ${item.name}`}
+                        className="h-6 w-6 rounded border border-border font-mono text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        +
+                      </button>
+                    </span>
                   </span>
                 </li>
               ))}

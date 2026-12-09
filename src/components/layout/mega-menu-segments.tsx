@@ -43,7 +43,7 @@ export function MegaMenuSegments() {
                     onMouseEnter={() => setActiveId(item.id)}
                     onFocus={() => setActiveId(item.id)}
                     className={cn(
-                      "flex flex-col gap-0.5 border-l-2 py-2.5 pl-3 pr-2 transition-colors",
+                      "flex gap-3 border-l-2 py-2.5 pl-3 pr-2 transition-colors",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       selected
                         ? "border-l-accent bg-accent/[0.05]"
@@ -52,14 +52,24 @@ export function MegaMenuSegments() {
                   >
                     <span
                       className={cn(
-                        "text-sm font-medium transition-colors",
-                        selected ? "text-foreground" : "text-muted-foreground",
+                        "shrink-0 pt-0.5 font-mono text-[11px] tracking-[0.18em] transition-colors",
+                        selected ? "text-accent-ink" : "text-muted-foreground/70",
                       )}
                     >
-                      {item.name}
+                      {item.code}
                     </span>
-                    <span className="text-xs leading-relaxed text-muted-foreground/80">
-                      {item.blurb}
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span
+                        className={cn(
+                          "text-sm font-medium transition-colors",
+                          selected ? "text-foreground" : "text-muted-foreground",
+                        )}
+                      >
+                        {item.name}
+                      </span>
+                      <span className="text-xs leading-relaxed text-muted-foreground/80">
+                        {item.blurb}
+                      </span>
                     </span>
                   </Link>
                 </NavigationMenuLink>

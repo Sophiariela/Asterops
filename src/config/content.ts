@@ -20,11 +20,11 @@ import type {
 export const homeContent: HomeContent = {
   hero: {
     eyebrow: "Digital Products & Software Studio",
-    headline: "From the website your customers see to the system your team works in.",
+    headline: "Technology built around your business.",
     description:
-      "Aster designs, builds and deploys the websites, business systems and automation a company actually operates on.",
+      "From digital experiences to custom software and automation, we build solutions that help businesses operate, grow and evolve.",
     primaryCta: { label: "Start a project", href: "/contact" },
-    secondaryCta: { label: "Explore solutions", href: "/solutions" },
+    secondaryCta: { label: "Explore our work", href: "/projects" },
     proofCaption: "Shipped by Aster — Good Vibes Va’a and Fulô Crochet.",
   },
 
@@ -81,8 +81,8 @@ export const homeContent: HomeContent = {
       },
       {
         step: "02",
-        id: "build",
-        title: "Build",
+        id: "design-build",
+        title: "Design & Build",
         summary: "Interface and engineering together, with checkpoints you can open in a browser.",
         activities: [
           "Interface designed against real content, never placeholder text",
@@ -97,9 +97,9 @@ export const homeContent: HomeContent = {
       },
       {
         step: "03",
-        id: "launch",
-        title: "Launch",
-        summary: "Real flows get exercised, then it goes live — and stays supported.",
+        id: "launch-evolve",
+        title: "Launch & Evolve",
+        summary: "Real flows get exercised, it goes live, and it keeps improving.",
         activities: [
           "Testing the actual journeys on real devices, not just the happy path",
           "Deployment, domain, environment and analytics configuration",

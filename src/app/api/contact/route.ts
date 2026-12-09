@@ -18,6 +18,11 @@ const inquirySchema = z.object({
   budget: z.string().max(80).optional(),
   timeline: z.string().max(80).optional(),
   referenceUrl: z.string().max(500).optional(),
+  // Campos do formulario em tres passos. Opcionais para que um cliente
+  // antigo, ou um envio programatico, continue valido.
+  businessSegment: z.string().max(120).optional(),
+  mainChallenge: z.string().max(2000).optional(),
+  additionalInfo: z.string().max(2000).optional(),
 });
 
 /** Janela da trava de duplicado: dois envios iguais em sequência. */
@@ -58,6 +63,9 @@ export async function POST(request: Request) {
     service: blank(input.service),
     message: input.message.trim(),
     budget: blank(input.budget),
+    businessSegment: blank(input.businessSegment),
+    mainChallenge: blank(input.mainChallenge),
+    additionalInfo: blank(input.additionalInfo),
     timeline: blank(input.timeline),
     referenceUrl: blank(input.referenceUrl),
   };

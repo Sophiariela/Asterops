@@ -3,50 +3,45 @@ import type { BlogCategory, BlogPost } from "@/types";
 /**
  * Temas editoriais do blog.
  *
- * A taxonomia nasce antes do primeiro artigo. O briefing é explícito: se
- * não há conteúdo publicado, a página fica em estado de lançamento com a
- * estrutura pronta — nada de artigo fabricado posando de publicação real.
+ * A taxonomia nasce antes do primeiro artigo. O briefing e explicito: se nao
+ * ha conteudo publicado, a pagina fica em estado de lancamento com a
+ * estrutura pronta — nada de artigo fabricado posando de publicacao real.
  */
 export const blogCategories: BlogCategory[] = [
   {
-    slug: "digital-transformation",
-    name: "Digital transformation",
-    description: "Moving an operation off spreadsheets and message threads, without a big bang.",
-  },
-  {
     slug: "software-development",
-    name: "Software development",
+    name: "Software Development",
     description: "How things get built here: scope, data models, and decisions we had to defend.",
   },
   {
     slug: "business-automation",
-    name: "Business automation",
+    name: "Business Automation",
     description: "Which repetitive work is worth automating, and which only looks like it is.",
   },
   {
     slug: "ecommerce",
     name: "E-commerce",
-    description: "Catalogue, checkout and the operational half nobody shows you up front.",
+    description: "Catalogue, checkout, and the operational half nobody shows you up front.",
   },
   {
-    slug: "ai-in-business",
-    name: "AI in business",
+    slug: "ai-technology",
+    name: "AI & Technology",
     description: "Where a scoped agent genuinely helps, and where it quietly makes things worse.",
   },
   {
-    slug: "technology-entrepreneurship",
-    name: "Technology & entrepreneurship",
-    description: "Running a studio, pricing work honestly, and building a first product.",
+    slug: "digital-strategy",
+    name: "Digital Strategy",
+    description: "Choosing what to build first, and what to deliberately leave for later.",
   },
 ];
 
 /**
  * Artigos publicados.
  *
- * Vazio de propósito — ver a nota acima. A listagem e a página de detalhe
- * já leem desta lista, então publicar o primeiro artigo é adicionar um
- * objeto aqui: a página sai do estado de lançamento sozinha, sem tocar em
- * componente.
+ * Vazio de proposito — ver a nota acima. A listagem, o filtro por categoria
+ * e a pagina de detalhe ja leem desta lista, entao publicar o primeiro
+ * artigo e adicionar um objeto aqui: a pagina sai do estado de lancamento
+ * sozinha, sem tocar em componente.
  */
 export const blogPosts: BlogPost[] = [];
 
@@ -60,10 +55,6 @@ export function featuredPost(): BlogPost | undefined {
 
 export function findPost(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
-}
-
-export function postsInCategory(categorySlug: string): BlogPost[] {
-  return blogPosts.filter((post) => post.category === categorySlug);
 }
 
 export function findCategory(slug: string): BlogCategory | undefined {

@@ -30,6 +30,9 @@ export default async function AdminInquiryDetailPage({ params }: AdminInquiryDet
     { label: "Budget", value: inquiry.budget ?? "—" },
     { label: "Timeline", value: inquiry.timeline ?? "—" },
     { label: "Reference", value: inquiry.referenceUrl ?? "—" },
+    { label: "Business segment", value: inquiry.businessSegment ?? "—" },
+    { label: "Main challenge", value: inquiry.mainChallenge ?? "—" },
+    { label: "Additional information", value: inquiry.additionalInfo ?? "—" },
     { label: "Received", value: inquiry.createdAt.toLocaleString("en-GB") },
   ];
 
